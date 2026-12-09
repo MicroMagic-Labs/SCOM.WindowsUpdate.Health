@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/micromagic-logo.webp" width="192" alt="MicroMagic logo"></p>
+
 # MicroMagic | Windows Update Health Monitoring
 
 > **Smarter monitoring. Less noise. More control.**
