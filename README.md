@@ -10,11 +10,18 @@ Independent community management pack for System Center Operations Manager (SCOM
 
 ## Why this management pack exists
 
-Counting missing updates alone does not show how long they have been outstanding. Age-based monitoring allows administrators to align alerts to patching schedules while separating reboot, scan and installation health.
+Knowing that a server is missing ten updates is useful, but knowing that one of those updates has been outstanding for months is often much more useful. And a server with no outstanding updates isn't necessarily healthy if it hasn't scanned or installed anything recently.
+
+This pack brings those different questions together in SCOM, so you can focus on the age and health of updates rather than chasing a number.
 
 ## Design and features
 
-Uses Windows Update Agent metadata, including LastDeploymentChangeTime as the age source (publication/revision metadata exposed by the configured update service, not the date a patch first became applicable). Online search can fall back to cached offline metadata; by default an online failure alone does not alert if the fallback is usable. Offline results may be stale and do not prove that the update service is reachable or that patching is complete. Reboot age uses tracked first-seen state and optional ConfigMgr and file/rename signals. Scan-age handling is ConfigMgr-aware. Four diagnostic tasks are included.
+- **Outstanding updates:** Measures age using the publication/revision date (`LastDeploymentChangeTime`) exposed by the Windows Update Agent and configured update source. This is not necessarily the date the update first became applicable to a server.
+- **Pending reboots:** Tracks how long a reboot has been pending, with optional ConfigMgr, computer rename and pending file rename checks.
+- **Scan and installation health:** Monitors the age of scans and successful installations separately, with ConfigMgr-aware scan handling.
+- **Diagnostics:** Four tasks help you investigate what is happening without having to start from scratch.
+
+An online update search can fall back to locally cached metadata. By default, an online search failure alone won't raise an alert if the offline fallback is usable. That helps avoid unnecessary noise, but cached data may be out of date and does not prove the update service is reachable.
 
 ## Default monitoring configuration
 
@@ -25,11 +32,22 @@ Uses Windows Update Agent metadata, including LastDeploymentChangeTime as the ag
 | Discoveries | 0 | 0 |
 
 
-## Installation and configuration
+## Getting started
 
-Target is Windows Server Operating System. Review the four enabled monitors before importing into a broad scope. Default age warning/critical thresholds are 60/90 days for outstanding updates, scan age and installation age; reboot age uses 30/60 days. Set class-specific thresholds and exclusions via overrides. Definition, driver, preview and MSRT updates are excluded from outstanding update checks by default. Use diagnostic tasks to investigate alert context. Do not assume a successful cached search means online scan health.
+The pack targets the **Windows Server Operating System** class in SCOM, and all four monitors are enabled out of the box. Before rolling it out widely, take a moment to review the defaults and make sure they fit your patching schedule.
 
-Read the [administration guide](docs/Administration-Guide.md) for dependencies, individual workflow IDs, defaults, override parameters, tasks, views and limitations.
+| What we're monitoring | Warning | Critical |
+| --- | ---: | ---: |
+| Outstanding update age | 60 days | 90 days |
+| Last successful scan age | 60 days | 90 days |
+| Last successful installation age | 60 days | 90 days |
+| Pending reboot age | 30 days | 60 days |
+
+These are starting points, not a patching policy. You can adjust thresholds, including those for individual update classifications, and exclusions through overrides. Definition updates, drivers, previews and MSRT updates are excluded from the outstanding update check by default, so the focus stays on the updates you're more likely to care about.
+
+If an alert does appear, give the built-in diagnostic tasks a try; they're there to help you get to the bottom of it. One thing to remember: a successful offline scan doesn't necessarily mean your online scan is healthy.
+
+The [administration guide](docs/Administration-Guide.md) has the full list of dependencies, workflows, defaults, overrides, tasks and views, along with the finer technical details.
 
 ## Source and releases
 
@@ -37,15 +55,23 @@ Read the [administration guide](docs/Administration-Guide.md) for dependencies, 
 - [Release checklist](docs/RELEASE-CHECKLIST.md) — validation requirements.
 - [Releases](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases) — no published sealed release yet.
 
-The intended distribution model is a sealed MP with separate unsealed override MPs. Compatibility and upgrade validation are pending. Do not interpret this source version as a supported production release.
+The plan is to distribute sealed management packs, with your own settings kept in separate unsealed override MPs. For now, this is development source: compatibility and upgrade checks are still outstanding, and there is no supported production release.
 
 ## Limitations
 
-This is not a patch deployment or compliance certification tool. WUA metadata, history, scan policy, permissions and ConfigMgr integration affect results. Unknown dates and scan failures require interpretation; validate against the configured update source.
+This pack helps you understand update health; it doesn't install updates or certify compliance. Results depend on the Windows Update Agent, its metadata and history, scan policy, permissions and any ConfigMgr integration. If the data is missing or a scan fails, investigate the configured update source before drawing conclusions.
 
 ## Feedback
 
-When reporting an issue, include the MP version, SCOM version/update rollup, target OS, effective workflow configuration, expected behaviour and actual behaviour. Remove identifying information and secrets from diagnostics before sharing.
+Found a bug, spotted something that could be better, or have an idea for a useful addition? We'd love to hear from you. Open a GitHub issue with the MP version, SCOM version and update rollup, target OS, effective workflow configuration, and what you expected versus what actually happened. Please sanitise diagnostics before sharing them and leave out identifying information and secrets.
+
+## A note before you deploy
+
+MicroMagic is a community project, shared in the hope that it makes life a little easier for other SCOM administrators. It is independently developed and is not an official Microsoft product or endorsed or supported by Microsoft.
+
+The software and documentation are provided as-is, without warranties or guarantees of accuracy, reliability, fitness for a particular purpose or uninterrupted operation. Use them at your own risk. Please review the code and configuration, back up your overrides and test in a safe, non-production environment before deploying to production.
+
+To the extent permitted by applicable law, MicroMagic and contributors accept no liability for loss, damage, downtime, missed alerts or other consequences arising from use of, or inability to use, the software or documentation. Nothing in this notice excludes liability that cannot lawfully be excluded. Community support is best-effort; there is no guaranteed response time or commitment to ongoing maintenance.
 
 ## Licence
 
