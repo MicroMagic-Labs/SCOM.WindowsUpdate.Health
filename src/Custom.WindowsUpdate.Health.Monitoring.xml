@@ -1,0 +1,2046 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ManagementPack xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="2.0">
+  <Manifest>
+    <Identity>
+      <ID>Custom.WindowsUpdate.Health.Monitoring</ID>
+      <Version>2.1.0.3</Version>
+    </Identity>
+    <Name>Custom.WindowsUpdate.Health.Monitoring</Name>
+    <References>
+      <Reference Alias="Windows">
+        <ID>Microsoft.Windows.Library</ID>
+        <Version>7.5.8501.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="System">
+        <ID>System.Library</ID>
+        <Version>7.5.8501.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Health">
+        <ID>System.Health.Library</ID>
+        <Version>7.0.8433.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+    </References>
+  </Manifest>
+  <TypeDefinitions>
+    <ModuleTypes>
+      <DataSourceModuleType ID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.ScheduledProbe" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="SyncTime" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="WarningTotalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningSecurityDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningCriticalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningDefinitionDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningRollupDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningDriverDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningOtherDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalTotalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalSecurityDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalCriticalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalDefinitionDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalRollupDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalDriverDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalOtherDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="ExcludeDefinitions" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludeDrivers" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludePreviews" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludeMSRT" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludedKBs" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludedTitleRegex" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        <xsd:element name="AllowOfflineFallback" type="xsd:string" minOccurs="1"/><xsd:element name="AlertOnOnlineScanFailure" type="xsd:string" minOccurs="1"/></Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <DataSource ID="Scheduler" TypeID="System!System.SimpleScheduler">
+                <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+                <SyncTime>$Config/SyncTime$</SyncTime>
+              </DataSource>
+              <ProbeAction ID="PowerShell" TypeID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.PowerShellProbe">
+                <WarningTotalDays>$Config/WarningTotalDays$</WarningTotalDays>
+                <WarningSecurityDays>$Config/WarningSecurityDays$</WarningSecurityDays>
+                <WarningCriticalDays>$Config/WarningCriticalDays$</WarningCriticalDays>
+                <WarningDefinitionDays>$Config/WarningDefinitionDays$</WarningDefinitionDays>
+                <WarningRollupDays>$Config/WarningRollupDays$</WarningRollupDays>
+                <WarningDriverDays>$Config/WarningDriverDays$</WarningDriverDays>
+                <WarningOtherDays>$Config/WarningOtherDays$</WarningOtherDays>
+                <CriticalTotalDays>$Config/CriticalTotalDays$</CriticalTotalDays>
+                <CriticalSecurityDays>$Config/CriticalSecurityDays$</CriticalSecurityDays>
+                <CriticalCriticalDays>$Config/CriticalCriticalDays$</CriticalCriticalDays>
+                <CriticalDefinitionDays>$Config/CriticalDefinitionDays$</CriticalDefinitionDays>
+                <CriticalRollupDays>$Config/CriticalRollupDays$</CriticalRollupDays>
+                <CriticalDriverDays>$Config/CriticalDriverDays$</CriticalDriverDays>
+                <CriticalOtherDays>$Config/CriticalOtherDays$</CriticalOtherDays>
+                <ExcludeDefinitions>$Config/ExcludeDefinitions$</ExcludeDefinitions>
+                <ExcludeDrivers>$Config/ExcludeDrivers$</ExcludeDrivers>
+                <ExcludePreviews>$Config/ExcludePreviews$</ExcludePreviews>
+                <ExcludeMSRT>$Config/ExcludeMSRT$</ExcludeMSRT>
+                <ExcludedKBs>$Config/ExcludedKBs$</ExcludedKBs>
+                <ExcludedTitleRegex>$Config/ExcludedTitleRegex$</ExcludedTitleRegex>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              <AllowOfflineFallback>$Config/AllowOfflineFallback$</AllowOfflineFallback><AlertOnOnlineScanFailure>$Config/AlertOnOnlineScanFailure$</AlertOnOnlineScanFailure></ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell">
+                <Node ID="Scheduler"/>
+              </Node>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+      </DataSourceModuleType>
+      <DataSourceModuleType ID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.ScheduledProbe" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="SyncTime" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="WarningRebootDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalRebootDays" type="xsd:integer"/>
+          <xsd:element name="IncludeConfigMgrReboot" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludeComputerRename" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludePendingFileRenames" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="FileRenameExcludeRegex" type="xsd:string" minOccurs="1"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <DataSource ID="Scheduler" TypeID="System!System.SimpleScheduler">
+                <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+                <SyncTime>$Config/SyncTime$</SyncTime>
+              </DataSource>
+              <ProbeAction ID="PowerShell" TypeID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.PowerShellProbe">
+                <WarningRebootDays>$Config/WarningRebootDays$</WarningRebootDays>
+                <CriticalRebootDays>$Config/CriticalRebootDays$</CriticalRebootDays>
+                <IncludeConfigMgrReboot>$Config/IncludeConfigMgrReboot$</IncludeConfigMgrReboot>
+                <IncludeComputerRename>$Config/IncludeComputerRename$</IncludeComputerRename>
+                <IncludePendingFileRenames>$Config/IncludePendingFileRenames$</IncludePendingFileRenames>
+                <FileRenameExcludeRegex>$Config/FileRenameExcludeRegex$</FileRenameExcludeRegex>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell">
+                <Node ID="Scheduler"/>
+              </Node>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+      </DataSourceModuleType>
+      <DataSourceModuleType ID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.ScheduledProbe" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="SyncTime" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="WarningScanDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalScanDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="UnknownAsWarning" type="xsd:string"/>
+          <xsd:element name="ConfigMgrAware" type="xsd:string" minOccurs="1"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <DataSource ID="Scheduler" TypeID="System!System.SimpleScheduler">
+                <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+                <SyncTime>$Config/SyncTime$</SyncTime>
+              </DataSource>
+              <ProbeAction ID="PowerShell" TypeID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.PowerShellProbe">
+                <WarningScanDays>$Config/WarningScanDays$</WarningScanDays>
+                <CriticalScanDays>$Config/CriticalScanDays$</CriticalScanDays>
+                <UnknownAsWarning>$Config/UnknownAsWarning$</UnknownAsWarning>
+                <ConfigMgrAware>$Config/ConfigMgrAware$</ConfigMgrAware>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell">
+                <Node ID="Scheduler"/>
+              </Node>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+      </DataSourceModuleType>
+      <DataSourceModuleType ID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.ScheduledProbe" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element name="IntervalSeconds" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="SyncTime" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="WarningInstallationDays" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="CriticalInstallationDays" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="IncludeDefinitions" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludeDrivers" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="ExcludedTitleRegex" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="MaxHistoryEntries" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="UnknownAsWarning" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="TimeoutSeconds" type="xsd:integer" minOccurs="1"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <DataSource ID="Scheduler" TypeID="System!System.SimpleScheduler">
+                <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+                <SyncTime>$Config/SyncTime$</SyncTime>
+              </DataSource>
+              <ProbeAction ID="PowerShell" TypeID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.PowerShellProbe">
+                <WarningInstallationDays>$Config/WarningInstallationDays$</WarningInstallationDays>
+                <CriticalInstallationDays>$Config/CriticalInstallationDays$</CriticalInstallationDays>
+                <IncludeDefinitions>$Config/IncludeDefinitions$</IncludeDefinitions>
+                <IncludeDrivers>$Config/IncludeDrivers$</IncludeDrivers>
+                <ExcludedTitleRegex>$Config/ExcludedTitleRegex$</ExcludedTitleRegex>
+                <MaxHistoryEntries>$Config/MaxHistoryEntries$</MaxHistoryEntries>
+                <UnknownAsWarning>$Config/UnknownAsWarning$</UnknownAsWarning>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell">
+                <Node ID="Scheduler"/>
+              </Node>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+      </DataSourceModuleType>
+      <ProbeActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.PowerShellProbe" Accessibility="Internal" Batching="false" PassThrough="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="WarningTotalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningSecurityDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningCriticalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningDefinitionDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningRollupDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningDriverDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningOtherDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalTotalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalSecurityDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalCriticalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalDefinitionDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalRollupDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalDriverDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalOtherDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="ExcludeDefinitions" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludeDrivers" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludePreviews" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludeMSRT" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludedKBs" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludedTitleRegex" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        <xsd:element name="AllowOfflineFallback" type="xsd:string" minOccurs="1"/><xsd:element name="AlertOnOnlineScanFailure" type="xsd:string" minOccurs="1"/></Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <ProbeAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+                <ScriptName>Monitor-UpdateAge.ps1</ScriptName>
+                <ScriptBody># SCOM Windows Update Health v2 - read-only publication-age monitor.
+# Evaluates installed=0, hidden=0 updates from the configured Windows Update source.
+param(
+    [int]$WarningTotalDays = 7,
+    [int]$CriticalTotalDays = 14,
+    [int]$WarningSecurityDays = -1,
+    [int]$CriticalSecurityDays = -1,
+    [int]$WarningCriticalDays = -1,
+    [int]$CriticalCriticalDays = -1,
+    [int]$WarningDefinitionDays = -1,
+    [int]$CriticalDefinitionDays = -1,
+    [int]$WarningRollupDays = -1,
+    [int]$CriticalRollupDays = -1,
+    [int]$WarningDriverDays = -1,
+    [int]$CriticalDriverDays = -1,
+    [int]$WarningOtherDays = -1,
+    [int]$CriticalOtherDays = -1,
+    [string]$ExcludeDefinitions = 'true',
+    [string]$ExcludeDrivers = 'true',
+    [string]$ExcludePreviews = 'true',
+    [string]$ExcludeMSRT = 'true',
+    [string]$ExcludedKBs = '',
+    [string]$ExcludedTitleRegex = '',
+    [string]$AllowOfflineFallback = 'true',
+    [string]$AlertOnOnlineScanFailure = 'false'
+)
+$ErrorActionPreference = 'Stop'
+$Api = New-Object -ComObject 'MOM.ScriptAPI'
+$Bag = $Api.CreatePropertyBag()
+$now = [DateTime]::UtcNow
+$health = 'Healthy'
+$scanStatus = 'Succeeded'
+$onlineError = ''
+$usedOfflineFallback = $false
+$reason = 'No eligible outstanding updates have reached the configured age thresholds.'
+$details = 'No overdue eligible updates.'
+$rawCount = -1
+$eligibleCount = -1
+$excludedCount = -1
+$warningCount = -1
+$criticalCount = -1
+$unknownDates = -1
+$oldestDays = -1
+$excludedDetails = 'None'
+$categorySummary = 'Not scanned'
+
+try {
+    $allThresholds = @($WarningTotalDays,$CriticalTotalDays,$WarningSecurityDays,$CriticalSecurityDays,
+        $WarningCriticalDays,$CriticalCriticalDays,$WarningDefinitionDays,$CriticalDefinitionDays,
+        $WarningRollupDays,$CriticalRollupDays,$WarningDriverDays,$CriticalDriverDays,
+        $WarningOtherDays,$CriticalOtherDays)
+    if (@($allThresholds | Where-Object { $_ -lt -1 }).Count -ne 0) {
+        throw 'Age thresholds must be -1 (disabled), 0 or a positive integer.'
+    }
+    $skipDefinitions = [Convert]::ToBoolean($ExcludeDefinitions)
+    $skipDrivers = [Convert]::ToBoolean($ExcludeDrivers)
+    $skipPreviews = [Convert]::ToBoolean($ExcludePreviews)
+    $skipMSRT = [Convert]::ToBoolean($ExcludeMSRT)
+    $skipKB = @{}
+    foreach ($item in ($ExcludedKBs -split '[,;]')) {
+        $kb = $item.Trim().ToUpperInvariant() -replace '^KB', ''
+        if ($kb) { $skipKB[$kb] = $true }
+    }
+    $titleFilter = $null
+    if (-not [string]::IsNullOrWhiteSpace($ExcludedTitleRegex)) {
+        $titleFilter = [System.Text.RegularExpressions.Regex]::new(
+            $ExcludedTitleRegex, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase,
+            [TimeSpan]::FromMilliseconds(200))
+    }
+    $thresholds = @{
+        Security = @($WarningSecurityDays, $CriticalSecurityDays)
+        Critical = @($WarningCriticalDays, $CriticalCriticalDays)
+        Definition = @($WarningDefinitionDays, $CriticalDefinitionDays)
+        Rollup = @($WarningRollupDays, $CriticalRollupDays)
+        Driver = @($WarningDriverDays, $CriticalDriverDays)
+        Other = @($WarningOtherDays, $CriticalOtherDays)
+    }
+    $byClass = @{ Security=0; Critical=0; Definition=0; Rollup=0; Driver=0; Other=0 }
+    $unassessable = New-Object System.Collections.Generic.List[string]
+    $overdue = New-Object System.Collections.Generic.List[string]
+    $excluded = New-Object System.Collections.Generic.List[string]
+    $fallbackAllowed = [Convert]::ToBoolean($AllowOfflineFallback)
+    $alertOnOnlineFailure = [Convert]::ToBoolean($AlertOnOnlineScanFailure)
+    $scan = (New-Object -ComObject 'Microsoft.Update.Session').CreateUpdateSearcher()
+    $scan.Online = $true
+    $result = $null
+    try {
+        $result = $scan.Search('IsInstalled=0 and IsHidden=0')
+        if ([int]$result.ResultCode -ne 2) {
+            throw "Online WUA search returned ResultCode=$($result.ResultCode)"
+        }
+    } catch {
+        $onlineError = $_.Exception.Message
+        if (-not $fallbackAllowed) { throw }
+        # Offline searches only consult locally available WUA metadata.
+        # Do not treat this as evidence of a recent or successful WSUS sync.
+        $offlineSearcher = (New-Object -ComObject 'Microsoft.Update.Session').CreateUpdateSearcher()
+        $offlineSearcher.Online = $false
+        try {
+            $result = $offlineSearcher.Search('IsInstalled=0 and IsHidden=0')
+            if ([int]$result.ResultCode -ne 2) {
+                throw "Offline WUA search returned ResultCode=$($result.ResultCode)"
+            }
+        } catch {
+            throw "Online scan failed: $onlineError; offline fallback failed: $($_.Exception.Message)"
+        }
+        $usedOfflineFallback = $true
+        $scanStatus = 'OfflineFallback'
+        # Report the degraded scan path to the agent event log, not as a
+        # publication-age alert unless separately configured by override.
+        try {
+            $Api.LogScriptEvent('SCOM-WindowsUpdateHealth-UpdateAge',7202,2,
+                "Online update scan failed; cached WUA search succeeded. Online error: $onlineError")
+        } catch {}
+    }
+    $rawCount = [int]$result.Updates.Count
+    $eligibleCount = 0; $excludedCount = 0; $warningCount = 0; $criticalCount = 0; $unknownDates = 0
+
+    foreach ($update in $result.Updates) {
+        $title = ([string]$update.Title) -replace '[\r\n]+', ' '
+        if ($title.Length -gt 190) { $title = $title.Substring(0,190) + '...' }
+        $kbs = @($update.KBArticleIDs | Where-Object { $_ })
+        $kbDisplay = if ($kbs.Count) { ($kbs | ForEach-Object { 'KB' + $_ }) -join ',' } else { 'NoKB' }
+        # Normalize the KB before querying the exclusion lookup. Do not place
+        # PowerShell's -replace comma syntax inside ContainsKey(...): it may be
+        # parsed as a second method argument on Windows PowerShell 5.1.
+        $excludedByKb = $false
+        if ($skipKB.Count -gt 0) {
+            foreach ($kbArticle in $kbs) {
+                $lookupKb = ([string]$kbArticle).Trim().ToUpperInvariant()
+                if ($lookupKb.StartsWith('KB')) {
+                    $lookupKb = $lookupKb.Substring(2)
+                }
+                if ($skipKB.ContainsKey($lookupKb)) {
+                    $excludedByKb = $true
+                    break
+                }
+            }
+        }
+        $ids = @(
+            foreach ($category in $update.Categories) {
+                if ([string]$category.Type -eq 'UpdateClassification') {
+                    ([string]$category.CategoryID).Trim('{}').ToLowerInvariant()
+                }
+            }
+        )
+        # Exclusive buckets, highest importance first; WUA categories are not necessarily exclusive.
+        if ([int]$update.Type -eq 2) { $bucket = 'Driver' }
+        elseif ($ids -contains 'e6cf1350-c01b-414d-a61f-263d14d133b4') { $bucket = 'Critical' }
+        elseif ($ids -contains '0fa1201d-4330-4fa8-8ae9-b877473b6441') { $bucket = 'Security' }
+        elseif ($ids -contains 'e0789628-ce08-4437-be74-2495b842f43b') { $bucket = 'Definition' }
+        elseif ($ids -contains '28bc880e-0592-4cbf-8f95-c79b17911d5f') { $bucket = 'Rollup' }
+        else { $bucket = 'Other' }
+        $why = ''
+        if ($skipDefinitions -and $bucket -eq 'Definition') { $why = 'Definition excluded' }
+        elseif ($skipDrivers -and $bucket -eq 'Driver') { $why = 'Driver excluded' }
+        elseif ($skipPreviews -and $title -match '(?i)\bpreview\b') { $why = 'Preview excluded' }
+        elseif ($skipMSRT -and ($kbs -contains '890830')) { $why = 'MSRT excluded' }
+        elseif ($excludedByKb) { $why = 'KB exclusion' }
+        elseif ($null -ne $titleFilter -and $titleFilter.IsMatch($title)) { $why = 'Title regex exclusion' }
+        if ($why) {
+            $excludedCount++
+            if ($excluded.Count -lt 10) { [void]$excluded.Add("$kbDisplay [$bucket] ${why}: $title") }
+            continue
+        }
+        $eligibleCount++; $byClass[$bucket]++
+        $published = [DateTime]$update.LastDeploymentChangeTime
+        if ($published.Year -lt 2000) {
+            $unknownDates++
+            if ($unassessable.Count -lt 5) { [void]$unassessable.Add("$kbDisplay [$bucket] publication date unavailable") }
+            continue
+        }
+        if ($published.Kind -eq [DateTimeKind]::Unspecified) {
+            $published = [DateTime]::SpecifyKind($published, [DateTimeKind]::Utc)
+        } else { $published = $published.ToUniversalTime() }
+        if ($published -gt $now.AddDays(2)) {
+            $unknownDates++
+            if ($unassessable.Count -lt 5) { [void]$unassessable.Add("$kbDisplay [$bucket] future publication date") }
+            continue
+        }
+        $ageExact = [math]::Max(0,($now - $published).TotalDays)
+        $age = [int][math]::Floor($ageExact)
+        if ($age -gt $oldestDays) { $oldestDays = $age }
+        $criticalMatch = (($CriticalTotalDays -ge 0 -and $ageExact -ge $CriticalTotalDays) -or
+            ($thresholds[$bucket][1] -ge 0 -and $ageExact -ge $thresholds[$bucket][1]))
+        $warningMatch = (($WarningTotalDays -ge 0 -and $ageExact -ge $WarningTotalDays) -or
+            ($thresholds[$bucket][0] -ge 0 -and $ageExact -ge $thresholds[$bucket][0]))
+        if ($criticalMatch -or $warningMatch) {
+            $level = if ($criticalMatch) { $criticalCount++; 'CRITICAL' } else { $warningCount++; 'WARNING' }
+            if ($overdue.Count -lt 15) {
+                [void]$overdue.Add("$level [$bucket] $kbDisplay | $age days | Published $($published.ToString('yyyy-MM-dd')) UTC | $title")
+            }
+        }
+    }
+    $categorySummary = ('Security={0}; Critical={1}; Definition={2}; Rollup={3}; Driver={4}; Other={5}' -f $byClass['Security'],$byClass['Critical'],$byClass['Definition'],$byClass['Rollup'],$byClass['Driver'],$byClass['Other'])
+    if ($criticalCount -gt 0) { $health = 'Critical' }
+    elseif ($warningCount -gt 0) { $health = 'Warning' }
+    if ($unknownDates -gt 0) {
+        if ($health -eq 'Healthy') { $health = 'Warning' }
+        if (-not $usedOfflineFallback) { $scanStatus = 'Partial' }
+    }
+    if ($usedOfflineFallback) {
+        $reason = "Offline cached WUA results used after online failure: $onlineError"
+        if ($alertOnOnlineFailure) {
+            $health = 'Critical'
+        }
+    }
+    if ($criticalCount -gt 0 -or $warningCount -gt 0 -or $unknownDates -gt 0) {
+        $reason = "Eligible outstanding: $eligibleCount; critical age breaches: $criticalCount; warning age breaches: $warningCount; unknown publication dates: $unknownDates; oldest: $oldestDays days."
+        $details = if ($overdue.Count) { $overdue -join "`n" } else { 'No known-age overdue updates.' }
+        if (($criticalCount + $warningCount) -gt $overdue.Count) { $details += "`nAdditional overdue updates omitted." }
+        if ($unassessable.Count) { $details += "`nUnknown publication date:`n" + ($unassessable -join "`n") }
+    }
+    $excludedDetails = if ($excluded.Count) { $excluded -join "`n" } else { 'None' }
+} catch {
+    $health = 'Critical'
+    $scanStatus = 'Failed'
+    $reason = 'Windows Update age scan failed: ' + $_.Exception.Message
+    $details = 'Update age cannot be assessed until the scan issue is resolved.'
+    try { $Api.LogScriptEvent('SCOM-WindowsUpdateHealth-UpdateAge',7201,1,$reason) } catch {}
+}
+# Construct alert text separately so a scan failure is never presented as
+# negative update breach counts. Preserve all existing numeric bag properties.
+if ($scanStatus -eq 'Failed') {
+    $alertDescription = 'Update scan failed'
+} elseif ($usedOfflineFallback -and $alertOnOnlineFailure -and $criticalCount -eq 0 -and $warningCount -eq 0 -and $unknownDates -eq 0) {
+    $alertDescription = 'Update scan failed online; cached update search succeeded (results may be stale).'
+} else {
+    $alertDescription = "Warning age breaches: $warningCount; Critical age breaches: $criticalCount`nOverdue update details:`n$details"
+    if ($usedOfflineFallback) { $alertDescription += "`nNOTE: Offline cached metadata (online scan failed); results may be stale." }
+}
+$Bag.AddValue('AlertDescription',$alertDescription)
+$Bag.AddValue('HealthState',$health)
+$Bag.AddValue('ScanStatus',$scanStatus)
+$Bag.AddValue('OnlineScanError',$onlineError)
+$Bag.AddValue('UsedOfflineFallback',[string]$usedOfflineFallback)
+$Bag.AddValue('AlertReason',$reason)
+$Bag.AddValue('UpdateDetails',$details)
+$Bag.AddValue('TotalUpdates',$rawCount)
+$Bag.AddValue('EligibleUpdates',$eligibleCount)
+$Bag.AddValue('ExcludedUpdates',$excludedCount)
+$Bag.AddValue('WarningUpdates',$warningCount)
+$Bag.AddValue('CriticalUpdates',$criticalCount)
+$Bag.AddValue('UnknownDateCount',$unknownDates)
+$Bag.AddValue('OldestEligibleAgeDays',$oldestDays)
+$Bag.AddValue('ClassificationCounts',$categorySummary)
+$Bag.AddValue('ExcludedDetails',$excludedDetails)
+$Bag
+</ScriptBody>
+                <Parameters>
+                  <Parameter>
+                    <Name>WarningTotalDays</Name>
+                    <Value>$Config/WarningTotalDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>WarningSecurityDays</Name>
+                    <Value>$Config/WarningSecurityDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>WarningCriticalDays</Name>
+                    <Value>$Config/WarningCriticalDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>WarningDefinitionDays</Name>
+                    <Value>$Config/WarningDefinitionDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>WarningRollupDays</Name>
+                    <Value>$Config/WarningRollupDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>WarningDriverDays</Name>
+                    <Value>$Config/WarningDriverDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>WarningOtherDays</Name>
+                    <Value>$Config/WarningOtherDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalTotalDays</Name>
+                    <Value>$Config/CriticalTotalDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalSecurityDays</Name>
+                    <Value>$Config/CriticalSecurityDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalCriticalDays</Name>
+                    <Value>$Config/CriticalCriticalDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalDefinitionDays</Name>
+                    <Value>$Config/CriticalDefinitionDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalRollupDays</Name>
+                    <Value>$Config/CriticalRollupDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalDriverDays</Name>
+                    <Value>$Config/CriticalDriverDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalOtherDays</Name>
+                    <Value>$Config/CriticalOtherDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ExcludeDefinitions</Name>
+                    <Value>$Config/ExcludeDefinitions$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ExcludeDrivers</Name>
+                    <Value>$Config/ExcludeDrivers$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ExcludePreviews</Name>
+                    <Value>$Config/ExcludePreviews$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ExcludeMSRT</Name>
+                    <Value>$Config/ExcludeMSRT$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ExcludedKBs</Name>
+                    <Value>$Config/ExcludedKBs$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ExcludedTitleRegex</Name>
+                    <Value>$Config/ExcludedTitleRegex$</Value>
+                  </Parameter>
+                <Parameter><Name>AllowOfflineFallback</Name><Value>$Config/AllowOfflineFallback$</Value></Parameter><Parameter><Name>AlertOnOnlineScanFailure</Name><Value>$Config/AlertOnOnlineScanFailure$</Value></Parameter></Parameters>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+        <TriggerOnly>true</TriggerOnly>
+      </ProbeActionModuleType>
+      <ProbeActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.PowerShellProbe" Accessibility="Internal" Batching="false" PassThrough="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="WarningRebootDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalRebootDays" type="xsd:integer"/>
+          <xsd:element name="IncludeConfigMgrReboot" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludeComputerRename" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludePendingFileRenames" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="FileRenameExcludeRegex" type="xsd:string" minOccurs="1"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <ProbeAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+                <ScriptName>Monitor-Reboot.ps1</ScriptName>
+                <ScriptBody># SCOM Windows Update Health 2.1: pending reboot age, first observed by SCOM.
+# Existing WUA/CBS detection retained. Additional signals overridable.
+param(
+  [int]$WarningRebootDays=1,
+  [int]$CriticalRebootDays=7,
+  [string]$IncludeConfigMgrReboot='true',
+  [string]$IncludeComputerRename='false',
+  [string]$IncludePendingFileRenames='false',
+  [string]$FileRenameExcludeRegex='(?i)spool'
+)
+$ErrorActionPreference='Stop'
+$api=New-Object -ComObject 'MOM.ScriptAPI'
+$bag=$api.CreatePropertyBag()
+$health='Healthy';$status='Unknown';$reason='';$ageDays=-1;$firstSeen='Unknown';$signals='None'
+$statePath='Not initialised';$now=[DateTime]::UtcNow;$configMgr='NotDetected';$lastBoot='Unknown'
+try {
+    if ($WarningRebootDays -lt -1 -or $CriticalRebootDays -lt -1) { throw 'Reboot thresholds must be -1 or &gt;= 0.' }
+    $checkCM=[Convert]::ToBoolean($IncludeConfigMgrReboot)
+    $checkRename=[Convert]::ToBoolean($IncludeComputerRename)
+    $checkFiles=[Convert]::ToBoolean($IncludePendingFileRenames)
+    if ($checkFiles -and $FileRenameExcludeRegex) { $null=[regex]::new($FileRenameExcludeRegex) }
+    $indicators=New-Object System.Collections.Generic.List[string]
+    $wuaKnown=$false;$regKnown=$false;$wuaError='';$cmCheckFailed=$false
+    try {
+        $wua=[bool](New-Object -ComObject 'Microsoft.Update.SystemInfo').RebootRequired
+        $wuaKnown=$true
+        if ($wua) { [void]$indicators.Add('WUA SystemInfo.RebootRequired') }
+    } catch { $wuaError=$_.Exception.Message }
+    foreach ($path in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired',
+                        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending')) {
+        try {
+            $present=Test-Path -LiteralPath $path -ErrorAction Stop
+            $regKnown=$true
+            if ($present) { [void]$indicators.Add($path) }
+        } catch { }
+    }
+    if ($checkCM) {
+        $cmService=Get-Service -Name CcmExec -ErrorAction SilentlyContinue
+        if ($null -ne $cmService) {
+            $configMgr=[string]$cmService.Status
+            try {
+                $cm=Invoke-CimMethod -Namespace 'root/ccm/ClientSDK' -ClassName 'CCM_ClientUtilities' -MethodName 'DetermineIfRebootPending' -ErrorAction Stop
+                if ([int]$cm.ReturnValue -ne 0) { throw "ConfigMgr SDK returned $($cm.ReturnValue)" }
+                if ([bool]$cm.RebootPending -or [bool]$cm.IsHardRebootPending) { [void]$indicators.Add('ConfigMgr ClientSDK reboot pending') }
+            } catch { $cmCheckFailed=$true; $configMgr='CheckFailed: '+$_.Exception.Message }
+        }
+    }
+    if ($checkRename) {
+        $configured=(Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName' -Name ComputerName -ErrorAction Stop).ComputerName
+        $active=(Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName' -Name ComputerName -ErrorAction Stop).ComputerName
+        if ($configured -ne $active) { [void]$indicators.Add('Computer rename pending') }
+    }
+    if ($checkFiles) {
+        $raw=@((Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -Name PendingFileRenameOperations -ErrorAction SilentlyContinue).PendingFileRenameOperations)
+        if ($raw.Count -gt 0 -and $null -ne $raw[0]) {
+            for ($i=0; $i -lt $raw.Count; $i+=2) {
+                $pair=([string]$raw[$i])
+                if ($i+1 -lt $raw.Count) { $pair+=' | '+[string]$raw[$i+1] }
+                if (-not $FileRenameExcludeRegex -or $pair -notmatch $FileRenameExcludeRegex) { [void]$indicators.Add('Pending file rename operations');break }
+            }
+        }
+    }
+    $pending=$indicators.Count -gt 0
+    if (-not $pending -and -not $wuaKnown -and -not $regKnown -and -not ($checkCM -and $configMgr -ne 'NotDetected')) { throw "Unable to read reboot detection signals. WUA: $wuaError" }
+    $signals=if($pending){$indicators -join '; '}else{'No enabled reboot signal'}
+    $base=[Environment]::GetFolderPath('CommonApplicationData')
+    if ([string]::IsNullOrWhiteSpace($base)) { throw 'ProgramData folder is unavailable.' }
+    $folder=Join-Path $base 'SCOM\WindowsUpdateHealth'
+    $statePath=Join-Path $folder 'PendingReboot.json'
+    try {
+        $os=Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop
+        $bootUtc=([DateTime]$os.LastBootUpTime).ToUniversalTime()
+        $lastBoot=$bootUtc.ToString('yyyy-MM-dd HH:mm')+' UTC'
+    } catch { $bootUtc=$null }
+    if (-not $pending) {
+        if ($cmCheckFailed) {
+            $status='Partial';$health='Warning'
+            $reason='No Windows Update or CBS reboot is pending, but the Configuration Manager reboot check failed. Status is uncertain.'
+        } else {
+            if (Test-Path -LiteralPath $statePath) { Remove-Item -LiteralPath $statePath -Force -ErrorAction Stop }
+            $status='NotPending';$reason='No pending reboot detected by enabled checks.'
+        }
+    } else {
+        $status='Pending'
+        $record=$null
+        if (Test-Path -LiteralPath $statePath) {
+            try {$record=Get-Content -LiteralPath $statePath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop}
+            catch { throw "Existing reboot tracker is unreadable: $($_.Exception.Message)" }
+        }
+        $seen=$null
+        if ($null -ne $record -and $record.FirstSeenUtc) {
+            $candidate=[DateTime]::MinValue
+            if ([DateTime]::TryParse([string]$record.FirstSeenUtc,[System.Globalization.CultureInfo]::InvariantCulture,[System.Globalization.DateTimeStyles]::RoundtripKind,[ref]$candidate)) { $seen=$candidate.ToUniversalTime() }
+        }
+        if ($null -ne $record -and $null -eq $seen) { throw 'Stored FirstSeenUtc is invalid.' }
+        if ($null -ne $seen -and $bootUtc -and $bootUtc -gt $seen.AddMinutes(2)) { $seen=$null }
+        if ($null -eq $seen) {
+            $seen=$now
+            New-Item -ItemType Directory -Path $folder -Force -ErrorAction Stop | Out-Null
+            $bootValue=if($bootUtc){$bootUtc.ToString('o')}else{''}
+            $payload=@{FirstSeenUtc=$seen.ToString('o');LastBootUtc=$bootValue;StateVersion=1} | ConvertTo-Json -Compress
+            $tmp=Join-Path $folder ('PendingReboot.'+[guid]::NewGuid().ToString('N')+'.tmp')
+            try {
+                [IO.File]::WriteAllText($tmp,$payload,[Text.Encoding]::UTF8)
+                Move-Item -LiteralPath $tmp -Destination $statePath -Force -ErrorAction Stop
+            } finally { if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue } }
+        }
+        $age=[math]::Max(0,($now-$seen).TotalDays)
+        $ageDays=[int][math]::Floor($age)
+        $firstSeen=$seen.ToString('yyyy-MM-dd HH:mm')+' UTC'
+        if ($CriticalRebootDays -ge 0 -and $age -ge $CriticalRebootDays) { $health='Critical' }
+        elseif ($WarningRebootDays -ge 0 -and $age -ge $WarningRebootDays) { $health='Warning' }
+        $reason="Reboot pending for $ageDays day(s) since first SCOM observation ($firstSeen). Signals: $signals."
+    }
+} catch {
+    $health='Warning';$status='Failed';$reason='Pending reboot detection/tracking failed: '+$_.Exception.Message
+    try {$api.LogScriptEvent('SCOM-WindowsUpdateHealth-Reboot',7202,1,$reason)}catch{}
+}
+$bag.AddValue('HealthState',$health)
+$bag.AddValue('RebootStatus',$status)
+$bag.AddValue('RebootAgeDays',$ageDays)
+$bag.AddValue('FirstSeenUtc',$firstSeen)
+$bag.AddValue('RebootSignals',$signals)
+$bag.AddValue('ConfigMgrRebootCheck',$configMgr)
+$bag.AddValue('LastBootUtc',$lastBoot)
+$bag.AddValue('AlertReason',$reason)
+$bag.AddValue('StateFile',$statePath)
+$bag
+</ScriptBody>
+                <Parameters>
+                  <Parameter>
+                    <Name>WarningRebootDays</Name>
+                    <Value>$Config/WarningRebootDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalRebootDays</Name>
+                    <Value>$Config/CriticalRebootDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>IncludeConfigMgrReboot</Name>
+                    <Value>$Config/IncludeConfigMgrReboot$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>IncludeComputerRename</Name>
+                    <Value>$Config/IncludeComputerRename$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>IncludePendingFileRenames</Name>
+                    <Value>$Config/IncludePendingFileRenames$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>FileRenameExcludeRegex</Name>
+                    <Value>$Config/FileRenameExcludeRegex$</Value>
+                  </Parameter>
+                </Parameters>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+        <TriggerOnly>true</TriggerOnly>
+      </ProbeActionModuleType>
+      <ProbeActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.PowerShellProbe" Accessibility="Internal" Batching="false" PassThrough="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="WarningScanDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalScanDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="UnknownAsWarning" type="xsd:string"/>
+          <xsd:element name="ConfigMgrAware" type="xsd:string" minOccurs="1"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <ProbeAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+                <ScriptName>Monitor-ScanAge.ps1</ScriptName>
+                <ScriptBody># SCOM Windows Update Health 2.1: Last Automatic Updates scan age.
+# ConfigMgr uses WUA independently; its scans do not necessarily update AU.Results.
+param([int]$WarningScanDays=7,[int]$CriticalScanDays=14,[string]$UnknownAsWarning='false',[string]$ConfigMgrAware='true')
+$ErrorActionPreference='Stop'
+$api=New-Object -ComObject 'MOM.ScriptAPI'
+$bag=$api.CreatePropertyBag()
+$health='Healthy';$status='Unknown';$reason='';$days=-1;$last='Unknown';$ccm='NotDetected'
+try {
+    if ($WarningScanDays -lt -1 -or $CriticalScanDays -lt -1) { throw 'Scan thresholds must be -1 or a non-negative integer.' }
+    $warnUnknown=[Convert]::ToBoolean($UnknownAsWarning)
+    $aware=[Convert]::ToBoolean($ConfigMgrAware)
+    $service=Get-Service -Name CcmExec -ErrorAction SilentlyContinue
+    if ($null -ne $service) { $ccm=[string]$service.Status }
+    if ($aware -and $null -ne $service) {
+        $status='NotApplicableConfigMgr'
+        $reason="Configuration Manager client detected (CcmExec=$ccm). Automatic Updates scan-age is not a reliable measure of ConfigMgr scans; threshold evaluation skipped. This does not verify ConfigMgr scan health."
+        if ($warnUnknown) { $health='Warning' }
+    } else {
+        $raw=(New-Object -ComObject 'Microsoft.Update.AutoUpdate').Results.LastSearchSuccessDate
+        $value=$null
+        if ($null -ne $raw -and -not [string]::IsNullOrWhiteSpace([string]$raw)) { $value=[DateTime]$raw }
+        if ($null -eq $value -or $value.Year -lt 2000) {
+            $status='Unknown'
+            $reason='Automatic Updates has not supplied a valid successful scan timestamp; age was not assessed.'
+            if ($warnUnknown) {$health='Warning'}
+        } else {
+            $dt=if($value.Kind -eq [DateTimeKind]::Unspecified){[DateTime]::SpecifyKind($value,[DateTimeKind]::Utc)}else{$value.ToUniversalTime()}
+            if ($dt -gt [DateTime]::UtcNow.AddDays(2)) {
+                $status='Unknown';$reason='The Automatic Updates scan timestamp is in the future; age was not assessed.'
+                if ($warnUnknown) {$health='Warning'}
+            } else {
+                $status='Known';$last=$dt.ToString('yyyy-MM-dd HH:mm')+' UTC'
+                $age=[math]::Max(0,([DateTime]::UtcNow-$dt).TotalDays)
+                $days=[int][math]::Floor($age)
+                if ($CriticalScanDays -ge 0 -and $age -ge $CriticalScanDays) {$health='Critical'}
+                elseif ($WarningScanDays -ge 0 -and $age -ge $WarningScanDays) {$health='Warning'}
+                $reason="Last successful Automatic Updates scan: $last ($days day(s) ago)."
+            }
+        }
+    }
+} catch {
+    $status='Failed';$health='Warning';$reason='Could not evaluate Automatic Updates scan metadata: '+$_.Exception.Message
+    try {$api.LogScriptEvent('SCOM-WindowsUpdateHealth-ScanAge',7203,1,$reason)}catch{}
+}
+$bag.AddValue('HealthState',$health)
+$bag.AddValue('ScanStatus',$status)
+$bag.AddValue('LastScanAgeDays',$days)
+$bag.AddValue('LastSuccessfulScanUtc',$last)
+$bag.AddValue('ConfigMgrClientService',$ccm)
+$bag.AddValue('AlertReason',$reason)
+$bag
+</ScriptBody>
+                <Parameters>
+                  <Parameter>
+                    <Name>WarningScanDays</Name>
+                    <Value>$Config/WarningScanDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalScanDays</Name>
+                    <Value>$Config/CriticalScanDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>UnknownAsWarning</Name>
+                    <Value>$Config/UnknownAsWarning$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ConfigMgrAware</Name>
+                    <Value>$Config/ConfigMgrAware$</Value>
+                  </Parameter>
+                </Parameters>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+        <TriggerOnly>true</TriggerOnly>
+      </ProbeActionModuleType>
+      <ProbeActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.PowerShellProbe" Accessibility="Internal" Batching="false" PassThrough="false">
+        <Configuration>
+          <xsd:element name="WarningInstallationDays" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="CriticalInstallationDays" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="IncludeDefinitions" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludeDrivers" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="ExcludedTitleRegex" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="MaxHistoryEntries" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="UnknownAsWarning" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="TimeoutSeconds" type="xsd:integer" minOccurs="1"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <ProbeAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+                <ScriptName>Monitor-InstallationAge.ps1</ScriptName>
+                <ScriptBody># SCOM Windows Update Health 2.1: last successful WUA installation age.
+# Only history entries with Operation=1 (install) and ResultCode=2 (success) qualify.
+# IUpdateHistoryEntry2.Categories is used when available; older entries can lack classifications.
+param(
+    [int]$WarningInstallationDays=60,
+    [int]$CriticalInstallationDays=90,
+    [string]$IncludeDefinitions='false',
+    [string]$IncludeDrivers='false',
+    [string]$ExcludedTitleRegex='',
+    [int]$MaxHistoryEntries=3000,
+    [string]$UnknownAsWarning='false'
+)
+$ErrorActionPreference='Stop'
+$api=New-Object -ComObject 'MOM.ScriptAPI'
+$bag=$api.CreatePropertyBag()
+$health='Healthy';$status='Unknown';$reason='';$ageDays=-1
+$installedUtc='Unknown';$title='Unknown';$client='Unknown';$kb='Unknown';$classification='Unknown'
+$processed=0;$total=0;$classificationAvailable='Unknown';$ignored=0
+try {
+    if ($WarningInstallationDays -lt -1 -or $CriticalInstallationDays -lt -1) { throw 'Installation thresholds must be -1 or &gt;= 0.' }
+    if ($MaxHistoryEntries -lt 1 -or $MaxHistoryEntries -gt 20000) { throw 'MaxHistoryEntries must be between 1 and 20000.' }
+    $includeDefinitions=[Convert]::ToBoolean($IncludeDefinitions)
+    $includeDrivers=[Convert]::ToBoolean($IncludeDrivers)
+    $warnUnknown=[Convert]::ToBoolean($UnknownAsWarning)
+    if ($ExcludedTitleRegex) { $null=[regex]::new($ExcludedTitleRegex) }
+    $searcher=(New-Object -ComObject 'Microsoft.Update.Session').CreateUpdateSearcher()
+    $total=[int]$searcher.GetTotalHistoryCount()
+    $selected=$null
+    $limit=[math]::Min($total,$MaxHistoryEntries)
+    $now=[DateTime]::UtcNow
+    $definitionGuid='e0789628-ce08-4437-be74-2495b842f43b'
+    $driverGuid='ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0'
+    # WUA returns entries newest first. Paging keeps an upper bound on memory and runtime.
+    for ($offset=0; $offset -lt $limit -and $null -eq $selected; $offset+=100) {
+        $pageCount=[math]::Min(100,$limit-$offset)
+        $page=$searcher.QueryHistory($offset,$pageCount)
+        for ($idx=0;$idx -lt $page.Count;$idx++) {
+            $entry=$page.Item($idx)
+            $processed++
+            if ([int]$entry.Operation -ne 1 -or [int]$entry.ResultCode -ne 2) { continue }
+            $entryTitle=[string]$entry.Title
+            if ($ExcludedTitleRegex -and $entryTitle -match $ExcludedTitleRegex) { $ignored++;continue }
+            $categoryIDs=@();$catRead=$false
+            try {
+                # IUpdateHistoryEntry2 implements Categories; some sources may omit metadata.
+                $cats=$entry.Categories
+                if ($null -ne $cats) {
+                    foreach ($cat in $cats) { $categoryIDs+=([string]$cat.CategoryID).ToLowerInvariant() }
+                    if ($categoryIDs.Count -gt 0) { $catRead=$true }
+                }
+            } catch { }
+            $isDefinition=$categoryIDs -contains $definitionGuid
+            $isDriver=$categoryIDs -contains $driverGuid
+            # Conservative fallbacks for missing WUA categories (not a universal classifier).
+            if (-not $catRead) {
+                if ($entryTitle -match '(?i)^(Security Intelligence Update|Definition Update)') { $isDefinition=$true }
+                if ($entryTitle -match '(?i)\bdriver update\b') { $isDriver=$true }
+            }
+            if (($isDefinition -and -not $includeDefinitions) -or ($isDriver -and -not $includeDrivers)) { $ignored++;continue }
+            $value=[DateTime]$entry.Date
+            if ($value.Year -lt 2000) { continue }
+            $dt=if ($value.Kind -eq [DateTimeKind]::Unspecified) { [DateTime]::SpecifyKind($value,[DateTimeKind]::Local).ToUniversalTime() } else { $value.ToUniversalTime() }
+            if ($dt -gt $now.AddDays(1)) { continue }
+            $entryCategory=if($isDefinition){'Definition'}elseif($isDriver){'Driver'}elseif($catRead){'Other classified'}else{'Classification unavailable'}
+            $selected=[pscustomobject]@{Date=$dt;Title=$entryTitle;Client=[string]$entry.ClientApplicationID;Category=$entryCategory;CategoryRead=$catRead}
+            break
+        }
+    }
+    if ($null -eq $selected) {
+        $status=if ($total -eq 0) {'NoHistory'} elseif ($processed -ge $MaxHistoryEntries -and $total -gt $processed) {'SearchLimitReached'} else {'NoQualifyingInstallation'}
+        $reason="No qualifying successful installation found in $processed of $total WUA history records. Status=$status. This does not prove the server is unpatched."
+        if ($warnUnknown) { $health='Warning' }
+    } else {
+        $status='Known'
+        $installedUtc=$selected.Date.ToString('yyyy-MM-dd HH:mm')+' UTC'
+        $title=$selected.Title
+        $client=if([string]::IsNullOrWhiteSpace($selected.Client)){'Unspecified'}else{$selected.Client}
+        $classification=$selected.Category
+        $classificationAvailable=if($selected.CategoryRead){'Yes'}else{'No'}
+        $matches=[regex]::Matches($title,'(?i)KB\d{5,8}')
+        if ($matches.Count -gt 0) { $kb=(($matches | ForEach-Object {$_.Value.ToUpperInvariant()}) | Select-Object -Unique) -join ', ' }
+        $age=[math]::Max(0,($now-$selected.Date).TotalDays)
+        $ageDays=[int][math]::Floor($age)
+        if ($CriticalInstallationDays -ge 0 -and $age -ge $CriticalInstallationDays) {$health='Critical'}
+        elseif ($WarningInstallationDays -ge 0 -and $age -ge $WarningInstallationDays) {$health='Warning'}
+        $reason="Last qualifying successful WUA installation was $ageDays day(s) ago ($installedUtc)."
+    }
+} catch {
+    $status='Failed';$health='Warning';$reason='Windows Update installation history could not be queried: '+$_.Exception.Message
+    try {$api.LogScriptEvent('SCOM-WindowsUpdateHealth-InstallationAge',7211,1,$reason)}catch{}
+}
+$bag.AddValue('HealthState',$health)
+$bag.AddValue('HistoryStatus',$status)
+$bag.AddValue('LastInstallationAgeDays',$ageDays)
+$bag.AddValue('LastInstallationUtc',$installedUtc)
+$bag.AddValue('LastInstallationTitle',$title)
+$bag.AddValue('LastInstallationKB',$kb)
+$bag.AddValue('LastInstallationClient',$client)
+$bag.AddValue('LastInstallationCategory',$classification)
+$bag.AddValue('ClassificationAvailable',$classificationAvailable)
+$bag.AddValue('HistoryEntriesExamined',$processed)
+$bag.AddValue('HistoryEntriesTotal',$total)
+$bag.AddValue('AlertReason',$reason)
+$bag
+</ScriptBody>
+                <Parameters>
+                  <Parameter>
+                    <Name>WarningInstallationDays</Name>
+                    <Value>$Config/WarningInstallationDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>CriticalInstallationDays</Name>
+                    <Value>$Config/CriticalInstallationDays$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>IncludeDefinitions</Name>
+                    <Value>$Config/IncludeDefinitions$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>IncludeDrivers</Name>
+                    <Value>$Config/IncludeDrivers$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>ExcludedTitleRegex</Name>
+                    <Value>$Config/ExcludedTitleRegex$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>MaxHistoryEntries</Name>
+                    <Value>$Config/MaxHistoryEntries$</Value>
+                  </Parameter>
+                  <Parameter>
+                    <Name>UnknownAsWarning</Name>
+                    <Value>$Config/UnknownAsWarning$</Value>
+                  </Parameter>
+                </Parameters>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </ProbeAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+        <TriggerOnly>true</TriggerOnly>
+      </ProbeActionModuleType>
+      <WriteActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.Task.PendingUpdates.WriteAction" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <WriteAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+                <ScriptName>Task-PendingUpdates.ps1</ScriptName>
+                <ScriptBody># Read-only SCOM agent task: display outstanding updates, classifications and publication ages.
+$ErrorActionPreference='Stop'
+try {
+    $now=[DateTime]::UtcNow
+    $srch=(New-Object -ComObject 'Microsoft.Update.Session').CreateUpdateSearcher()
+    $res=$srch.Search('IsInstalled=0 and IsHidden=0')
+    if ([int]$res.ResultCode -ne 2) { throw "Scan ResultCode=$($res.ResultCode)" }
+    Write-Output "Computer: $env:COMPUTERNAME"
+    Write-Output "Outstanding (includes excluded categories): $($res.Updates.Count)"
+    foreach ($u in $res.Updates) {
+        $date=[DateTime]$u.LastDeploymentChangeTime
+        $d=if ($date.Year -ge 2000) { $date.ToString('yyyy-MM-dd') } else { 'Unknown' }
+        $utc = if ($date.Kind -eq [DateTimeKind]::Unspecified) { [DateTime]::SpecifyKind($date,[DateTimeKind]::Utc) } else { $date.ToUniversalTime() }
+        $age=if ($date.Year -ge 2000) { [math]::Floor(($now-$utc).TotalDays) } else {'Unknown'}
+        $kb=(@($u.KBArticleIDs | ForEach-Object { 'KB'+$_ }) -join ',')
+        Write-Output ("{0,-17} {1,5} days | {2} | {3}" -f $kb,$age,$d,([string]$u.Title))
+    }
+} catch { Write-Output ('Diagnostic FAILED: '+$_.Exception.Message); throw }
+</ScriptBody>
+                <Parameters/>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </WriteAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.BaseData</OutputType>
+        <InputType>System!System.BaseData</InputType>
+      </WriteActionModuleType>
+      <WriteActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.Task.RebootStatus.WriteAction" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <WriteAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+                <ScriptName>Task-RebootStatus.ps1</ScriptName>
+                <ScriptBody># Read-only diagnostic, does not start a reboot or change registry.
+Write-Output "Computer: $env:COMPUTERNAME"
+try {$os=Get-CimInstance Win32_OperatingSystem -ErrorAction Stop; Write-Output ('Last boot UTC: '+([DateTime]$os.LastBootUpTime).ToUniversalTime().ToString('yyyy-MM-dd HH:mm')+' UTC')}
+catch {Write-Output ('Last boot unavailable: '+$_.Exception.Message)}
+try {Write-Output ('WUA RebootRequired: '+(New-Object -ComObject 'Microsoft.Update.SystemInfo').RebootRequired)}
+catch {Write-Output ('WUA unavailable: '+$_.Exception.Message)}
+foreach ($p in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired','HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending')) {
+    Write-Output ("$p : "+(Test-Path -LiteralPath $p))
+}
+try {
+    $configured=(Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName').ComputerName
+    $active=(Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName').ComputerName
+    Write-Output ("Computer name mismatch: "+($configured -ne $active))
+} catch {Write-Output ('Computer rename check unavailable: '+$_.Exception.Message)}
+try {
+    $items=@((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -ErrorAction Stop).PendingFileRenameOperations)
+    Write-Output ('Pending file rename value entries: '+@($items | Where-Object {$null -ne $_ -and $_ -ne ''}).Count)
+} catch {Write-Output ('Pending rename operation query unavailable: '+$_.Exception.Message)}
+$svc=Get-Service CcmExec -ErrorAction SilentlyContinue
+if ($null -eq $svc) {Write-Output 'Configuration Manager client: not detected'}
+else {
+    Write-Output ('Configuration Manager client service: '+$svc.Status)
+    try {
+        $cm=Invoke-CimMethod -Namespace 'root/ccm/ClientSDK' -ClassName 'CCM_ClientUtilities' -MethodName 'DetermineIfRebootPending' -ErrorAction Stop
+        Write-Output ('CM reboot pending: '+$cm.RebootPending+'; hard reboot: '+$cm.IsHardRebootPending+'; return code: '+$cm.ReturnValue)
+        Write-Output ('CM reboot deadline: '+$cm.RebootDeadline+'; grace period: '+$cm.InGracePeriod)
+    } catch {Write-Output ('CM SDK check unavailable: '+$_.Exception.Message)}
+}
+$f=Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) 'SCOM\WindowsUpdateHealth\PendingReboot.json'
+if (Test-Path -LiteralPath $f) {
+    Write-Output ('First-seen tracker: '+$f)
+    try {Write-Output (Get-Content -LiteralPath $f -Raw -ErrorAction Stop)} catch {Write-Output $_.Exception.Message}
+} else {Write-Output 'No first-seen tracker file present.'}
+Write-Output 'Read-only task. The monitor may have different enabled indicators through overrides.'
+</ScriptBody>
+                <Parameters/>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </WriteAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.BaseData</OutputType>
+        <InputType>System!System.BaseData</InputType>
+      </WriteActionModuleType>
+      <WriteActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.Task.ScanStatus.WriteAction" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <WriteAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+                <ScriptName>Task-ScanStatus.ps1</ScriptName>
+                <ScriptBody># Read-only: show AU timestamp and ConfigMgr detection context.
+Write-Output "Computer: $env:COMPUTERNAME"
+$svc=Get-Service CcmExec -ErrorAction SilentlyContinue
+if ($null -eq $svc) { Write-Output 'Configuration Manager client: not detected' }
+else {
+  Write-Output ('Configuration Manager client detected: CcmExec='+$svc.Status)
+  Write-Output 'AU scan age may NOT represent Configuration Manager scans. Consult WUAHandler.log / ScanAgent.log.'
+}
+try {
+    $au=(New-Object -ComObject 'Microsoft.Update.AutoUpdate').Results
+    Write-Output ('Automatic Updates last successful scan: '+$au.LastSearchSuccessDate)
+    Write-Output ('Automatic Updates last successful installation: '+$au.LastInstallationSuccessDate)
+} catch { Write-Output ('Automatic Updates metadata unavailable: '+$_.Exception.Message) }
+try {
+    $policy=Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -ErrorAction Stop
+    Write-Output ('WSUS WUServer policy: '+$policy.WUServer)
+} catch {Write-Output 'No readable WUServer policy.'}
+foreach($service in @('wuauserv','BITS')) {try {Write-Output ($service+': '+(Get-Service $service -ErrorAction Stop).Status)}catch{Write-Output ($service+': unavailable')}}
+Write-Output 'Read-only; this task does not initiate any update scan.'
+</ScriptBody>
+                <Parameters/>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </WriteAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.BaseData</OutputType>
+        <InputType>System!System.BaseData</InputType>
+      </WriteActionModuleType>
+      <WriteActionModuleType ID="Custom.WindowsUpdate.Health.Monitoring.Task.InstalledUpdates.WriteAction" Accessibility="Internal" Batching="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <WriteAction ID="PowerShell" TypeID="Windows!Microsoft.Windows.PowerShellWriteAction">
+                <ScriptName>Task-InstalledUpdates.ps1</ScriptName>
+                <ScriptBody># Read-only agent task: last 10 successful WUA installations.
+$ErrorActionPreference='Stop'
+try {
+    $searcher=(New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
+    $total=[int]$searcher.GetTotalHistoryCount()
+    $results=New-Object System.Collections.Generic.List[object]
+    $limit=[math]::Min($total,2000)
+    for($offset=0;$offset -lt $limit -and $results.Count -lt 10;$offset+=100){
+        $chunk=$searcher.QueryHistory($offset,[math]::Min(100,$limit-$offset))
+        foreach($entry in $chunk){
+            if([int]$entry.Operation -ne 1 -or [int]$entry.ResultCode -ne 2){continue}
+            $title=[string]$entry.Title
+            $kb=([regex]::Matches($title,'(?i)KB\d{5,8}') | ForEach-Object {$_.Value.ToUpperInvariant()}) -join ', '
+            $results.Add([pscustomobject]@{
+                Date=([DateTime]$entry.Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm')+' UTC'
+                KB=$kb;Title=$title;Client=[string]$entry.ClientApplicationID
+            })
+            if($results.Count -ge 10){break}
+        }
+    }
+    Write-Output ("WUA history records: $total; searched: $([math]::Min($limit,$offset+100)).")
+    if ($results.Count -eq 0){Write-Output 'No successful installations found in searched history; empty history is not proof of noncompliance.'}
+    else {Write-Output ($results | Format-Table -AutoSize -Wrap | Out-String -Width 200)}
+    Write-Output 'WUA history is local. It may not contain offline/custom deployments or entries removed by history reset.'
+} catch {Write-Output ('WUA installation history query failed: '+$_.Exception.Message)}
+</ScriptBody>
+                <Parameters/>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+              </WriteAction>
+            </MemberModules>
+            <Composition>
+              <Node ID="PowerShell"/>
+            </Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.BaseData</OutputType>
+        <InputType>System!System.BaseData</InputType>
+      </WriteActionModuleType>
+    </ModuleTypes>
+    <MonitorTypes>
+      <UnitMonitorType ID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.ThreeStateMonitorType" Accessibility="Public">
+        <MonitorTypeStates>
+          <MonitorTypeState ID="Healthy" NoDetection="false"/>
+          <MonitorTypeState ID="Warning" NoDetection="false"/>
+          <MonitorTypeState ID="Critical" NoDetection="false"/>
+        </MonitorTypeStates>
+        <Configuration>
+          <xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="SyncTime" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="WarningTotalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningSecurityDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningCriticalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningDefinitionDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningRollupDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningDriverDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="WarningOtherDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalTotalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalSecurityDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalCriticalDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalDefinitionDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalRollupDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalDriverDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalOtherDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="ExcludeDefinitions" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludeDrivers" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludePreviews" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludeMSRT" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludedKBs" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="ExcludedTitleRegex" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        <xsd:element name="AllowOfflineFallback" type="xsd:string" minOccurs="1"/><xsd:element name="AlertOnOnlineScanFailure" type="xsd:string" minOccurs="1"/></Configuration>
+        <OverrideableParameters>
+          <OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int"/>
+          <OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string"/>
+          <OverrideableParameter ID="WarningTotalDays" Selector="$Config/WarningTotalDays$" ParameterType="int"/>
+          <OverrideableParameter ID="WarningSecurityDays" Selector="$Config/WarningSecurityDays$" ParameterType="int"/>
+          <OverrideableParameter ID="WarningCriticalDays" Selector="$Config/WarningCriticalDays$" ParameterType="int"/>
+          <OverrideableParameter ID="WarningDefinitionDays" Selector="$Config/WarningDefinitionDays$" ParameterType="int"/>
+          <OverrideableParameter ID="WarningRollupDays" Selector="$Config/WarningRollupDays$" ParameterType="int"/>
+          <OverrideableParameter ID="WarningDriverDays" Selector="$Config/WarningDriverDays$" ParameterType="int"/>
+          <OverrideableParameter ID="WarningOtherDays" Selector="$Config/WarningOtherDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalTotalDays" Selector="$Config/CriticalTotalDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalSecurityDays" Selector="$Config/CriticalSecurityDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalCriticalDays" Selector="$Config/CriticalCriticalDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalDefinitionDays" Selector="$Config/CriticalDefinitionDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalRollupDays" Selector="$Config/CriticalRollupDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalDriverDays" Selector="$Config/CriticalDriverDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalOtherDays" Selector="$Config/CriticalOtherDays$" ParameterType="int"/>
+          <OverrideableParameter ID="ExcludeDefinitions" Selector="$Config/ExcludeDefinitions$" ParameterType="string"/>
+          <OverrideableParameter ID="ExcludeDrivers" Selector="$Config/ExcludeDrivers$" ParameterType="string"/>
+          <OverrideableParameter ID="ExcludePreviews" Selector="$Config/ExcludePreviews$" ParameterType="string"/>
+          <OverrideableParameter ID="ExcludeMSRT" Selector="$Config/ExcludeMSRT$" ParameterType="string"/>
+          <OverrideableParameter ID="ExcludedKBs" Selector="$Config/ExcludedKBs$" ParameterType="string"/>
+          <OverrideableParameter ID="ExcludedTitleRegex" Selector="$Config/ExcludedTitleRegex$" ParameterType="string"/>
+          <OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int"/>
+        <OverrideableParameter ID="AllowOfflineFallback" Selector="$Config/AllowOfflineFallback$" ParameterType="string"/><OverrideableParameter ID="AlertOnOnlineScanFailure" Selector="$Config/AlertOnOnlineScanFailure$" ParameterType="string"/></OverrideableParameters>
+        <MonitorImplementation>
+          <MemberModules>
+            <DataSource ID="Scheduled" TypeID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.ScheduledProbe">
+              <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+              <SyncTime>$Config/SyncTime$</SyncTime>
+              <WarningTotalDays>$Config/WarningTotalDays$</WarningTotalDays>
+              <WarningSecurityDays>$Config/WarningSecurityDays$</WarningSecurityDays>
+              <WarningCriticalDays>$Config/WarningCriticalDays$</WarningCriticalDays>
+              <WarningDefinitionDays>$Config/WarningDefinitionDays$</WarningDefinitionDays>
+              <WarningRollupDays>$Config/WarningRollupDays$</WarningRollupDays>
+              <WarningDriverDays>$Config/WarningDriverDays$</WarningDriverDays>
+              <WarningOtherDays>$Config/WarningOtherDays$</WarningOtherDays>
+              <CriticalTotalDays>$Config/CriticalTotalDays$</CriticalTotalDays>
+              <CriticalSecurityDays>$Config/CriticalSecurityDays$</CriticalSecurityDays>
+              <CriticalCriticalDays>$Config/CriticalCriticalDays$</CriticalCriticalDays>
+              <CriticalDefinitionDays>$Config/CriticalDefinitionDays$</CriticalDefinitionDays>
+              <CriticalRollupDays>$Config/CriticalRollupDays$</CriticalRollupDays>
+              <CriticalDriverDays>$Config/CriticalDriverDays$</CriticalDriverDays>
+              <CriticalOtherDays>$Config/CriticalOtherDays$</CriticalOtherDays>
+              <ExcludeDefinitions>$Config/ExcludeDefinitions$</ExcludeDefinitions>
+              <ExcludeDrivers>$Config/ExcludeDrivers$</ExcludeDrivers>
+              <ExcludePreviews>$Config/ExcludePreviews$</ExcludePreviews>
+              <ExcludeMSRT>$Config/ExcludeMSRT$</ExcludeMSRT>
+              <ExcludedKBs>$Config/ExcludedKBs$</ExcludedKBs>
+              <ExcludedTitleRegex>$Config/ExcludedTitleRegex$</ExcludedTitleRegex>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            <AllowOfflineFallback>$Config/AllowOfflineFallback$</AllowOfflineFallback><AlertOnOnlineScanFailure>$Config/AlertOnOnlineScanFailure$</AlertOnOnlineScanFailure></DataSource>
+            <ProbeAction ID="OnDemand" TypeID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.PowerShellProbe">
+              <WarningTotalDays>$Config/WarningTotalDays$</WarningTotalDays>
+              <WarningSecurityDays>$Config/WarningSecurityDays$</WarningSecurityDays>
+              <WarningCriticalDays>$Config/WarningCriticalDays$</WarningCriticalDays>
+              <WarningDefinitionDays>$Config/WarningDefinitionDays$</WarningDefinitionDays>
+              <WarningRollupDays>$Config/WarningRollupDays$</WarningRollupDays>
+              <WarningDriverDays>$Config/WarningDriverDays$</WarningDriverDays>
+              <WarningOtherDays>$Config/WarningOtherDays$</WarningOtherDays>
+              <CriticalTotalDays>$Config/CriticalTotalDays$</CriticalTotalDays>
+              <CriticalSecurityDays>$Config/CriticalSecurityDays$</CriticalSecurityDays>
+              <CriticalCriticalDays>$Config/CriticalCriticalDays$</CriticalCriticalDays>
+              <CriticalDefinitionDays>$Config/CriticalDefinitionDays$</CriticalDefinitionDays>
+              <CriticalRollupDays>$Config/CriticalRollupDays$</CriticalRollupDays>
+              <CriticalDriverDays>$Config/CriticalDriverDays$</CriticalDriverDays>
+              <CriticalOtherDays>$Config/CriticalOtherDays$</CriticalOtherDays>
+              <ExcludeDefinitions>$Config/ExcludeDefinitions$</ExcludeDefinitions>
+              <ExcludeDrivers>$Config/ExcludeDrivers$</ExcludeDrivers>
+              <ExcludePreviews>$Config/ExcludePreviews$</ExcludePreviews>
+              <ExcludeMSRT>$Config/ExcludeMSRT$</ExcludeMSRT>
+              <ExcludedKBs>$Config/ExcludedKBs$</ExcludedKBs>
+              <ExcludedTitleRegex>$Config/ExcludedTitleRegex$</ExcludedTitleRegex>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            <AllowOfflineFallback>$Config/AllowOfflineFallback$</AllowOfflineFallback><AlertOnOnlineScanFailure>$Config/AlertOnOnlineScanFailure$</AlertOnOnlineScanFailure></ProbeAction>
+            <ConditionDetection ID="FilterHealthy" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Healthy</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterWarning" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Warning</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterCritical" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Critical</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+          </MemberModules>
+          <RegularDetections>
+            <RegularDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+          </RegularDetections>
+          <OnDemandDetections>
+            <OnDemandDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+          </OnDemandDetections>
+        </MonitorImplementation>
+      </UnitMonitorType>
+      <UnitMonitorType ID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.ThreeStateMonitorType" Accessibility="Public">
+        <MonitorTypeStates>
+          <MonitorTypeState ID="Healthy" NoDetection="false"/>
+          <MonitorTypeState ID="Warning" NoDetection="false"/>
+          <MonitorTypeState ID="Critical" NoDetection="false"/>
+        </MonitorTypeStates>
+        <Configuration>
+          <xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="SyncTime" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="WarningRebootDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalRebootDays" type="xsd:integer"/>
+          <xsd:element name="IncludeConfigMgrReboot" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludeComputerRename" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludePendingFileRenames" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="FileRenameExcludeRegex" type="xsd:string" minOccurs="1"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <OverrideableParameters>
+          <OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int"/>
+          <OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string"/>
+          <OverrideableParameter ID="WarningRebootDays" Selector="$Config/WarningRebootDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalRebootDays" Selector="$Config/CriticalRebootDays$" ParameterType="int"/>
+          <OverrideableParameter ID="IncludeConfigMgrReboot" Selector="$Config/IncludeConfigMgrReboot$" ParameterType="string"/>
+          <OverrideableParameter ID="IncludeComputerRename" Selector="$Config/IncludeComputerRename$" ParameterType="string"/>
+          <OverrideableParameter ID="IncludePendingFileRenames" Selector="$Config/IncludePendingFileRenames$" ParameterType="string"/>
+          <OverrideableParameter ID="FileRenameExcludeRegex" Selector="$Config/FileRenameExcludeRegex$" ParameterType="string"/>
+          <OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int"/>
+        </OverrideableParameters>
+        <MonitorImplementation>
+          <MemberModules>
+            <DataSource ID="Scheduled" TypeID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.ScheduledProbe">
+              <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+              <SyncTime>$Config/SyncTime$</SyncTime>
+              <WarningRebootDays>$Config/WarningRebootDays$</WarningRebootDays>
+              <CriticalRebootDays>$Config/CriticalRebootDays$</CriticalRebootDays>
+              <IncludeConfigMgrReboot>$Config/IncludeConfigMgrReboot$</IncludeConfigMgrReboot>
+              <IncludeComputerRename>$Config/IncludeComputerRename$</IncludeComputerRename>
+              <IncludePendingFileRenames>$Config/IncludePendingFileRenames$</IncludePendingFileRenames>
+              <FileRenameExcludeRegex>$Config/FileRenameExcludeRegex$</FileRenameExcludeRegex>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            </DataSource>
+            <ProbeAction ID="OnDemand" TypeID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.PowerShellProbe">
+              <WarningRebootDays>$Config/WarningRebootDays$</WarningRebootDays>
+              <CriticalRebootDays>$Config/CriticalRebootDays$</CriticalRebootDays>
+              <IncludeConfigMgrReboot>$Config/IncludeConfigMgrReboot$</IncludeConfigMgrReboot>
+              <IncludeComputerRename>$Config/IncludeComputerRename$</IncludeComputerRename>
+              <IncludePendingFileRenames>$Config/IncludePendingFileRenames$</IncludePendingFileRenames>
+              <FileRenameExcludeRegex>$Config/FileRenameExcludeRegex$</FileRenameExcludeRegex>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            </ProbeAction>
+            <ConditionDetection ID="FilterHealthy" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Healthy</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterWarning" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Warning</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterCritical" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Critical</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+          </MemberModules>
+          <RegularDetections>
+            <RegularDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+          </RegularDetections>
+          <OnDemandDetections>
+            <OnDemandDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+          </OnDemandDetections>
+        </MonitorImplementation>
+      </UnitMonitorType>
+      <UnitMonitorType ID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.ThreeStateMonitorType" Accessibility="Public">
+        <MonitorTypeStates>
+          <MonitorTypeState ID="Healthy" NoDetection="false"/>
+          <MonitorTypeState ID="Warning" NoDetection="false"/>
+          <MonitorTypeState ID="Critical" NoDetection="false"/>
+        </MonitorTypeStates>
+        <Configuration>
+          <xsd:element minOccurs="1" name="IntervalSeconds" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="SyncTime" type="xsd:string"/>
+          <xsd:element minOccurs="1" name="WarningScanDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="CriticalScanDays" type="xsd:integer"/>
+          <xsd:element minOccurs="1" name="UnknownAsWarning" type="xsd:string"/>
+          <xsd:element name="ConfigMgrAware" type="xsd:string" minOccurs="1"/>
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer"/>
+        </Configuration>
+        <OverrideableParameters>
+          <OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int"/>
+          <OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string"/>
+          <OverrideableParameter ID="WarningScanDays" Selector="$Config/WarningScanDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalScanDays" Selector="$Config/CriticalScanDays$" ParameterType="int"/>
+          <OverrideableParameter ID="UnknownAsWarning" Selector="$Config/UnknownAsWarning$" ParameterType="string"/>
+          <OverrideableParameter ID="ConfigMgrAware" Selector="$Config/ConfigMgrAware$" ParameterType="string"/>
+          <OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int"/>
+        </OverrideableParameters>
+        <MonitorImplementation>
+          <MemberModules>
+            <DataSource ID="Scheduled" TypeID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.ScheduledProbe">
+              <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+              <SyncTime>$Config/SyncTime$</SyncTime>
+              <WarningScanDays>$Config/WarningScanDays$</WarningScanDays>
+              <CriticalScanDays>$Config/CriticalScanDays$</CriticalScanDays>
+              <UnknownAsWarning>$Config/UnknownAsWarning$</UnknownAsWarning>
+              <ConfigMgrAware>$Config/ConfigMgrAware$</ConfigMgrAware>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            </DataSource>
+            <ProbeAction ID="OnDemand" TypeID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.PowerShellProbe">
+              <WarningScanDays>$Config/WarningScanDays$</WarningScanDays>
+              <CriticalScanDays>$Config/CriticalScanDays$</CriticalScanDays>
+              <UnknownAsWarning>$Config/UnknownAsWarning$</UnknownAsWarning>
+              <ConfigMgrAware>$Config/ConfigMgrAware$</ConfigMgrAware>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            </ProbeAction>
+            <ConditionDetection ID="FilterHealthy" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Healthy</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterWarning" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Warning</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterCritical" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Critical</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+          </MemberModules>
+          <RegularDetections>
+            <RegularDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+          </RegularDetections>
+          <OnDemandDetections>
+            <OnDemandDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+          </OnDemandDetections>
+        </MonitorImplementation>
+      </UnitMonitorType>
+      <UnitMonitorType ID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.ThreeStateMonitorType" Accessibility="Public">
+        <MonitorTypeStates>
+          <MonitorTypeState ID="Healthy" NoDetection="false"/>
+          <MonitorTypeState ID="Warning" NoDetection="false"/>
+          <MonitorTypeState ID="Critical" NoDetection="false"/>
+        </MonitorTypeStates>
+        <Configuration>
+          <xsd:element name="IntervalSeconds" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="SyncTime" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="WarningInstallationDays" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="CriticalInstallationDays" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="IncludeDefinitions" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="IncludeDrivers" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="ExcludedTitleRegex" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="MaxHistoryEntries" type="xsd:integer" minOccurs="1"/>
+          <xsd:element name="UnknownAsWarning" type="xsd:string" minOccurs="1"/>
+          <xsd:element name="TimeoutSeconds" type="xsd:integer" minOccurs="1"/>
+        </Configuration>
+        <OverrideableParameters>
+          <OverrideableParameter ID="IntervalSeconds" Selector="$Config/IntervalSeconds$" ParameterType="int"/>
+          <OverrideableParameter ID="SyncTime" Selector="$Config/SyncTime$" ParameterType="string"/>
+          <OverrideableParameter ID="WarningInstallationDays" Selector="$Config/WarningInstallationDays$" ParameterType="int"/>
+          <OverrideableParameter ID="CriticalInstallationDays" Selector="$Config/CriticalInstallationDays$" ParameterType="int"/>
+          <OverrideableParameter ID="IncludeDefinitions" Selector="$Config/IncludeDefinitions$" ParameterType="string"/>
+          <OverrideableParameter ID="IncludeDrivers" Selector="$Config/IncludeDrivers$" ParameterType="string"/>
+          <OverrideableParameter ID="ExcludedTitleRegex" Selector="$Config/ExcludedTitleRegex$" ParameterType="string"/>
+          <OverrideableParameter ID="MaxHistoryEntries" Selector="$Config/MaxHistoryEntries$" ParameterType="int"/>
+          <OverrideableParameter ID="UnknownAsWarning" Selector="$Config/UnknownAsWarning$" ParameterType="string"/>
+          <OverrideableParameter ID="TimeoutSeconds" Selector="$Config/TimeoutSeconds$" ParameterType="int"/>
+        </OverrideableParameters>
+        <MonitorImplementation>
+          <MemberModules>
+            <DataSource ID="Scheduled" TypeID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.ScheduledProbe">
+              <IntervalSeconds>$Config/IntervalSeconds$</IntervalSeconds>
+              <SyncTime>$Config/SyncTime$</SyncTime>
+              <WarningInstallationDays>$Config/WarningInstallationDays$</WarningInstallationDays>
+              <CriticalInstallationDays>$Config/CriticalInstallationDays$</CriticalInstallationDays>
+              <IncludeDefinitions>$Config/IncludeDefinitions$</IncludeDefinitions>
+              <IncludeDrivers>$Config/IncludeDrivers$</IncludeDrivers>
+              <ExcludedTitleRegex>$Config/ExcludedTitleRegex$</ExcludedTitleRegex>
+              <MaxHistoryEntries>$Config/MaxHistoryEntries$</MaxHistoryEntries>
+              <UnknownAsWarning>$Config/UnknownAsWarning$</UnknownAsWarning>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            </DataSource>
+            <ProbeAction ID="OnDemand" TypeID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.PowerShellProbe">
+              <WarningInstallationDays>$Config/WarningInstallationDays$</WarningInstallationDays>
+              <CriticalInstallationDays>$Config/CriticalInstallationDays$</CriticalInstallationDays>
+              <IncludeDefinitions>$Config/IncludeDefinitions$</IncludeDefinitions>
+              <IncludeDrivers>$Config/IncludeDrivers$</IncludeDrivers>
+              <ExcludedTitleRegex>$Config/ExcludedTitleRegex$</ExcludedTitleRegex>
+              <MaxHistoryEntries>$Config/MaxHistoryEntries$</MaxHistoryEntries>
+              <UnknownAsWarning>$Config/UnknownAsWarning$</UnknownAsWarning>
+              <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+            </ProbeAction>
+            <ConditionDetection ID="FilterHealthy" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Healthy</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterWarning" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Warning</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+            <ConditionDetection ID="FilterCritical" TypeID="System!System.ExpressionFilter">
+              <Expression>
+                <SimpleExpression>
+                  <ValueExpression>
+                    <XPathQuery Type="String">Property[@Name='HealthState']</XPathQuery>
+                  </ValueExpression>
+                  <Operator>Equal</Operator>
+                  <ValueExpression>
+                    <Value Type="String">Critical</Value>
+                  </ValueExpression>
+                </SimpleExpression>
+              </Expression>
+            </ConditionDetection>
+          </MemberModules>
+          <RegularDetections>
+            <RegularDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+            <RegularDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="Scheduled"/>
+              </Node>
+            </RegularDetection>
+          </RegularDetections>
+          <OnDemandDetections>
+            <OnDemandDetection MonitorTypeStateID="Healthy">
+              <Node ID="FilterHealthy">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Warning">
+              <Node ID="FilterWarning">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+            <OnDemandDetection MonitorTypeStateID="Critical">
+              <Node ID="FilterCritical">
+                <Node ID="OnDemand"/>
+              </Node>
+            </OnDemandDetection>
+          </OnDemandDetections>
+        </MonitorImplementation>
+      </UnitMonitorType>
+    </MonitorTypes>
+  </TypeDefinitions>
+  <Monitoring>
+    <Tasks>
+      <Task ID="Custom.WindowsUpdate.Health.Monitoring.Task.PendingUpdates" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" Timeout="180" Remotable="true">
+        <Category>Custom</Category>
+        <WriteAction ID="Run" TypeID="Custom.WindowsUpdate.Health.Monitoring.Task.PendingUpdates.WriteAction">
+          <TimeoutSeconds>150</TimeoutSeconds>
+        </WriteAction>
+      </Task>
+      <Task ID="Custom.WindowsUpdate.Health.Monitoring.Task.RebootStatus" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" Timeout="180" Remotable="true">
+        <Category>Custom</Category>
+        <WriteAction ID="Run" TypeID="Custom.WindowsUpdate.Health.Monitoring.Task.RebootStatus.WriteAction">
+          <TimeoutSeconds>150</TimeoutSeconds>
+        </WriteAction>
+      </Task>
+      <Task ID="Custom.WindowsUpdate.Health.Monitoring.Task.ScanStatus" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" Timeout="180" Remotable="true">
+        <Category>Custom</Category>
+        <WriteAction ID="Run" TypeID="Custom.WindowsUpdate.Health.Monitoring.Task.ScanStatus.WriteAction">
+          <TimeoutSeconds>150</TimeoutSeconds>
+        </WriteAction>
+      </Task>
+      <Task ID="Custom.WindowsUpdate.Health.Monitoring.Task.InstalledUpdates" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" Timeout="180" Remotable="true">
+        <Category>Custom</Category>
+        <WriteAction ID="Run" TypeID="Custom.WindowsUpdate.Health.Monitoring.Task.InstalledUpdates.WriteAction">
+          <TimeoutSeconds>150</TimeoutSeconds>
+        </WriteAction>
+      </Task>
+    </Tasks>
+    <Monitors>
+      <UnitMonitor ID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" ParentMonitorID="Health!System.Health.ConfigurationState" Remotable="true" Priority="Normal" TypeID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.ThreeStateMonitorType" ConfirmDelivery="false">
+        <Category>ConfigurationHealth</Category>
+        <AlertSettings AlertMessage="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor.AlertMessage">
+          <AlertOnState>Warning</AlertOnState>
+          <AutoResolve>true</AutoResolve>
+          <AlertPriority>Normal</AlertPriority>
+          <AlertSeverity>MatchMonitorHealth</AlertSeverity>
+          <AlertParameters>
+            <AlertParameter1>$Data/Context/Property[@Name='AlertDescription']$</AlertParameter1>
+            <AlertParameter2>$Data/Context/Property[@Name='UpdateDetails']$</AlertParameter2>
+            <AlertParameter3>$Data/Context/Property[@Name='EligibleUpdates']$</AlertParameter3>
+            <AlertParameter4>$Data/Context/Property[@Name='ExcludedUpdates']$</AlertParameter4>
+            <AlertParameter5>$Data/Context/Property[@Name='WarningUpdates']$</AlertParameter5>
+            <AlertParameter6>$Data/Context/Property[@Name='CriticalUpdates']$</AlertParameter6>
+            <AlertParameter7>$Data/Context/Property[@Name='UnknownDateCount']$</AlertParameter7>
+            <AlertParameter8>$Data/Context/Property[@Name='ScanStatus']$</AlertParameter8>
+            <AlertParameter9>$Data/Context/Property[@Name='ClassificationCounts']$</AlertParameter9>
+            <AlertParameter10>$Data/Context/Property[@Name='ExcludedDetails']$</AlertParameter10>
+          </AlertParameters>
+        </AlertSettings>
+        <OperationalStates>
+          <OperationalState ID="Healthy" MonitorTypeStateID="Healthy" HealthState="Success"/>
+          <OperationalState ID="Warning" MonitorTypeStateID="Warning" HealthState="Warning"/>
+          <OperationalState ID="Critical" MonitorTypeStateID="Critical" HealthState="Error"/>
+        </OperationalStates>
+        <Configuration>
+          <IntervalSeconds>43200</IntervalSeconds>
+          <SyncTime/>
+          <WarningTotalDays>60</WarningTotalDays>
+          <WarningSecurityDays>-1</WarningSecurityDays>
+          <WarningCriticalDays>-1</WarningCriticalDays>
+          <WarningDefinitionDays>-1</WarningDefinitionDays>
+          <WarningRollupDays>-1</WarningRollupDays>
+          <WarningDriverDays>-1</WarningDriverDays>
+          <WarningOtherDays>-1</WarningOtherDays>
+          <CriticalTotalDays>90</CriticalTotalDays>
+          <CriticalSecurityDays>-1</CriticalSecurityDays>
+          <CriticalCriticalDays>-1</CriticalCriticalDays>
+          <CriticalDefinitionDays>-1</CriticalDefinitionDays>
+          <CriticalRollupDays>-1</CriticalRollupDays>
+          <CriticalDriverDays>-1</CriticalDriverDays>
+          <CriticalOtherDays>-1</CriticalOtherDays>
+          <ExcludeDefinitions>true</ExcludeDefinitions>
+          <ExcludeDrivers>true</ExcludeDrivers>
+          <ExcludePreviews>true</ExcludePreviews>
+          <ExcludeMSRT>true</ExcludeMSRT>
+          <ExcludedKBs/>
+          <ExcludedTitleRegex/>
+          <TimeoutSeconds>900</TimeoutSeconds>
+        <AllowOfflineFallback>true</AllowOfflineFallback><AlertOnOnlineScanFailure>false</AlertOnOnlineScanFailure></Configuration>
+      </UnitMonitor>
+      <UnitMonitor ID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" ParentMonitorID="Health!System.Health.ConfigurationState" Remotable="true" Priority="Normal" TypeID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.ThreeStateMonitorType" ConfirmDelivery="false">
+        <Category>ConfigurationHealth</Category>
+        <AlertSettings AlertMessage="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor.AlertMessage">
+          <AlertOnState>Warning</AlertOnState>
+          <AutoResolve>true</AutoResolve>
+          <AlertPriority>Normal</AlertPriority>
+          <AlertSeverity>MatchMonitorHealth</AlertSeverity>
+          <AlertParameters>
+            <AlertParameter1>$Data/Context/Property[@Name='AlertReason']$</AlertParameter1>
+            <AlertParameter2>$Data/Context/Property[@Name='RebootAgeDays']$</AlertParameter2>
+            <AlertParameter3>$Data/Context/Property[@Name='FirstSeenUtc']$</AlertParameter3>
+            <AlertParameter4>$Data/Context/Property[@Name='RebootSignals']$</AlertParameter4>
+            <AlertParameter5>$Data/Context/Property[@Name='RebootStatus']$</AlertParameter5>
+          </AlertParameters>
+        </AlertSettings>
+        <OperationalStates>
+          <OperationalState ID="Healthy" MonitorTypeStateID="Healthy" HealthState="Success"/>
+          <OperationalState ID="Warning" MonitorTypeStateID="Warning" HealthState="Warning"/>
+          <OperationalState ID="Critical" MonitorTypeStateID="Critical" HealthState="Error"/>
+        </OperationalStates>
+        <Configuration>
+          <IntervalSeconds>21600</IntervalSeconds>
+          <SyncTime/>
+          <WarningRebootDays>30</WarningRebootDays>
+          <CriticalRebootDays>60</CriticalRebootDays>
+          <IncludeConfigMgrReboot>true</IncludeConfigMgrReboot>
+          <IncludeComputerRename>false</IncludeComputerRename>
+          <IncludePendingFileRenames>false</IncludePendingFileRenames>
+          <FileRenameExcludeRegex>(?i)spool</FileRenameExcludeRegex>
+          <TimeoutSeconds>120</TimeoutSeconds>
+        </Configuration>
+      </UnitMonitor>
+      <UnitMonitor ID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" ParentMonitorID="Health!System.Health.ConfigurationState" Remotable="true" Priority="Normal" TypeID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.ThreeStateMonitorType" ConfirmDelivery="false">
+        <Category>ConfigurationHealth</Category>
+        <AlertSettings AlertMessage="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor.AlertMessage">
+          <AlertOnState>Warning</AlertOnState>
+          <AutoResolve>true</AutoResolve>
+          <AlertPriority>Normal</AlertPriority>
+          <AlertSeverity>MatchMonitorHealth</AlertSeverity>
+          <AlertParameters>
+            <AlertParameter1>$Data/Context/Property[@Name='AlertReason']$</AlertParameter1>
+            <AlertParameter2>$Data/Context/Property[@Name='LastScanAgeDays']$</AlertParameter2>
+            <AlertParameter3>$Data/Context/Property[@Name='LastSuccessfulScanUtc']$</AlertParameter3>
+            <AlertParameter4>$Data/Context/Property[@Name='ScanStatus']$</AlertParameter4>
+          </AlertParameters>
+        </AlertSettings>
+        <OperationalStates>
+          <OperationalState ID="Healthy" MonitorTypeStateID="Healthy" HealthState="Success"/>
+          <OperationalState ID="Warning" MonitorTypeStateID="Warning" HealthState="Warning"/>
+          <OperationalState ID="Critical" MonitorTypeStateID="Critical" HealthState="Error"/>
+        </OperationalStates>
+        <Configuration>
+          <IntervalSeconds>43200</IntervalSeconds>
+          <SyncTime/>
+          <WarningScanDays>60</WarningScanDays>
+          <CriticalScanDays>90</CriticalScanDays>
+          <UnknownAsWarning>false</UnknownAsWarning>
+          <ConfigMgrAware>true</ConfigMgrAware>
+          <TimeoutSeconds>120</TimeoutSeconds>
+        </Configuration>
+      </UnitMonitor>
+      <UnitMonitor ID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor" Accessibility="Public" Enabled="true" Target="Windows!Microsoft.Windows.Server.OperatingSystem" ParentMonitorID="Health!System.Health.ConfigurationState" Remotable="true" Priority="Normal" TypeID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.ThreeStateMonitorType" ConfirmDelivery="false">
+        <Category>ConfigurationHealth</Category>
+        <AlertSettings AlertMessage="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor.AlertMessage">
+          <AlertOnState>Warning</AlertOnState>
+          <AutoResolve>true</AutoResolve>
+          <AlertPriority>Normal</AlertPriority>
+          <AlertSeverity>MatchMonitorHealth</AlertSeverity>
+          <AlertParameters>
+            <AlertParameter1>$Data/Context/Property[@Name='AlertReason']$</AlertParameter1>
+            <AlertParameter2>$Data/Context/Property[@Name='LastInstallationAgeDays']$</AlertParameter2>
+            <AlertParameter3>$Data/Context/Property[@Name='LastInstallationUtc']$</AlertParameter3>
+            <AlertParameter4>$Data/Context/Property[@Name='LastInstallationTitle']$</AlertParameter4>
+            <AlertParameter5>$Data/Context/Property[@Name='LastInstallationClient']$</AlertParameter5>
+          </AlertParameters>
+        </AlertSettings>
+        <OperationalStates>
+          <OperationalState ID="Healthy" MonitorTypeStateID="Healthy" HealthState="Success"/>
+          <OperationalState ID="Warning" MonitorTypeStateID="Warning" HealthState="Warning"/>
+          <OperationalState ID="Critical" MonitorTypeStateID="Critical" HealthState="Error"/>
+        </OperationalStates>
+        <Configuration>
+          <IntervalSeconds>86400</IntervalSeconds>
+          <SyncTime/>
+          <WarningInstallationDays>60</WarningInstallationDays>
+          <CriticalInstallationDays>90</CriticalInstallationDays>
+          <IncludeDefinitions>false</IncludeDefinitions>
+          <IncludeDrivers>false</IncludeDrivers>
+          <ExcludedTitleRegex/>
+          <MaxHistoryEntries>3000</MaxHistoryEntries>
+          <UnknownAsWarning>false</UnknownAsWarning>
+          <TimeoutSeconds>180</TimeoutSeconds>
+        </Configuration>
+      </UnitMonitor>
+    </Monitors>
+  </Monitoring>
+  <Presentation>
+    <StringResources>
+      <StringResource ID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor.AlertMessage"/>
+      <StringResource ID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor.AlertMessage"/>
+      <StringResource ID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor.AlertMessage"/>
+      <StringResource ID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor.AlertMessage"/>
+    </StringResources>
+  </Presentation>
+  <LanguagePacks>
+    <LanguagePack ID="ENU" IsDefault="true">
+      <DisplayStrings>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring">
+          <Name>Windows Update Health Monitoring</Name>
+          <Description>Three SCOM monitors and read-only diagnostics: publication age, reboot age, last Automatic Updates scan age. Separate from the legacy v1 pack.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor">
+          <Name>Windows Updates - Published age</Name>
+          <Description>Pending update publication age with independent class thresholds and exclusions. Disabled by default.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor.AlertMessage">
+          <Name>Windows Updates - Published age</Name>
+          <Description>{0}</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor" SubElementID="Healthy">
+          <Name>Healthy</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor" SubElementID="Warning">
+          <Name>Warning</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor" SubElementID="Critical">
+          <Name>Critical</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor">
+          <Name>Windows Update / servicing - Pending reboot age</Name>
+          <Description>Update and servicing pending-reboot detection and tracked first SCOM observation. Disabled by default.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor.AlertMessage">
+          <Name>Windows Update / servicing - Pending reboot age</Name>
+          <Description>Reason: {0}
+Pending age since first observation: {1} day(s)
+First observed: {2}
+Signals: {3}
+Reboot status: {4}</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor" SubElementID="Healthy">
+          <Name>Healthy</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor" SubElementID="Warning">
+          <Name>Warning</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor" SubElementID="Critical">
+          <Name>Critical</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor">
+          <Name>Windows Update - Last Automatic Updates scan age</Name>
+          <Description>Passive age monitor for last successful Automatic Updates scan; date may not reflect manual scans. Disabled by default.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor.AlertMessage">
+          <Name>Windows Update - Last Automatic Updates scan age</Name>
+          <Description>Reason: {0}
+Last AU scan age: {1} day(s)
+Last successful automatic scan: {2}</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor" SubElementID="Healthy">
+          <Name>Healthy</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor" SubElementID="Warning">
+          <Name>Warning</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor" SubElementID="Critical">
+          <Name>Critical</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.Task.PendingUpdates">
+          <Name>Diagnostics - List outstanding Windows Updates</Name>
+          <Description>Read-only update search: list outstanding KBs, publication dates and age.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.Task.RebootStatus">
+          <Name>Diagnostics - Check Windows Update reboot status</Name>
+          <Description>Read-only status of WUA/CBS reboot signals and tracked first-seen age.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.Task.ScanStatus">
+          <Name>Diagnostics - Check Windows Update scan status</Name>
+          <Description>Read-only Automatic Updates scan metadata, WSUS policy and service status.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor">
+          <Name>Windows Update - Last successful installation age</Name>
+          <Description>Age of most recent qualifying successful update installation recorded in WUA history.</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor.AlertMessage">
+          <Name>Windows Update - Last successful installation age</Name>
+          <Description>Reason: {0}
+Last successful update age: {1} days
+Last installed: {2}
+Update: {3}
+Installation client: {4}</Description>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor" SubElementID="Healthy">
+          <Name>Healthy</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor" SubElementID="Warning">
+          <Name>Warning</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor" SubElementID="Critical">
+          <Name>Critical</Name>
+        </DisplayString>
+        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.Task.InstalledUpdates">
+          <Name>Diagnostics - List last 10 successful Windows Updates</Name>
+          <Description>Show up to 10 most recent successful WUA installations and their client IDs.</Description>
+        </DisplayString>
+      </DisplayStrings>
+    </LanguagePack>
+  </LanguagePacks>
+</ManagementPack>
