@@ -6,7 +6,7 @@
 
 Independent community management pack for System Center Operations Manager (SCOM).
 
-**Status:** pre-release development · **Source version:** 2.1.0.3
+**Status:** pre-release development · **Source version:** 2.1.0.4
 
 ## Why this management pack exists
 
@@ -50,6 +50,8 @@ If an alert does appear, give the built-in diagnostic tasks a try; they're there
 The [administration guide](docs/Administration-Guide.md) has the full list of dependencies, workflows, defaults, overrides, tasks and views, along with the finer technical details.
 
 ## Source and releases
+
+Version 2.1.0.4 corrects descriptions only; all four monitors were already enabled. Monitoring logic, defaults and override parameters are unchanged. In-place upgrade from the sealed 2.1.0.3 candidate is pending validation. See [changelog](CHANGELOG.md).
 
 - [Management pack XML](src/WindowsUpdate.Health.Monitoring.xml) — development source, not a sealed release.
 - [Release checklist](docs/RELEASE-CHECKLIST.md) — validation requirements.
