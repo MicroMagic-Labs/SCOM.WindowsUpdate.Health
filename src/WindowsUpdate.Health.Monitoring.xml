@@ -2,10 +2,10 @@
 <ManagementPack xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="2.0">
   <Manifest>
     <Identity>
-      <ID>Custom.WindowsUpdate.Health.Monitoring</ID>
+      <ID>WindowsUpdate.Health.Monitoring</ID>
       <Version>2.1.0.3</Version>
     </Identity>
-    <Name>Custom.WindowsUpdate.Health.Monitoring</Name>
+    <Name>WindowsUpdate.Health.Monitoring</Name>
     <References>
       <Reference Alias="Windows">
         <ID>Microsoft.Windows.Library</ID>
@@ -1942,7 +1942,7 @@ try {
   <LanguagePacks>
     <LanguagePack ID="ENU" IsDefault="true">
       <DisplayStrings>
-        <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring">
+        <DisplayString ElementID="WindowsUpdate.Health.Monitoring">
           <Name>Windows Update Health Monitoring</Name>
           <Description>Three SCOM monitors and read-only diagnostics: publication age, reboot age, last Automatic Updates scan age. Separate from the legacy v1 pack.</Description>
         </DisplayString>

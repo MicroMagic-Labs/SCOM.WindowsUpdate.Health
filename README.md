@@ -51,7 +51,7 @@ The [administration guide](docs/Administration-Guide.md) has the full list of de
 
 ## Source and releases
 
-- [Management pack XML](src/Custom.WindowsUpdate.Health.Monitoring.xml) — development source, not a sealed release.
+- [Management pack XML](src/WindowsUpdate.Health.Monitoring.xml) — development source, not a sealed release.
 - [Release checklist](docs/RELEASE-CHECKLIST.md) — validation requirements.
 - [Releases](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases) — no published sealed release yet.
 
