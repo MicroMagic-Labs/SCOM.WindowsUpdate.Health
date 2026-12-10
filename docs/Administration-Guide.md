@@ -1,6 +1,6 @@
 # Windows Update Health Monitoring — administration guide
 
-**MicroMagic | Source version 2.1.0.4 | Pre-release**
+**MicroMagic | Source version 2.1.0.4 | Community preview**
 
 ## Why this management pack exists
 
