@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/micromagic-logo.webp" width="192" alt="MicroMagic logo"></p>
 
-# MicroMagic | Windows Update Health Monitoring
+# MicroMagic | SCOM Windows Update Health Management Pack
 
 > **Smarter monitoring. Less noise. More control.**
 
-Independent community management pack for System Center Operations Manager (SCOM).
+Free, open-source Windows Update monitoring for Microsoft System Center Operations Manager (SCOM). Monitor outstanding update age, pending reboots, last successful update scans and installation freshness on Windows Server, with configurable thresholds and diagnostic tasks.
 
 **Status:** community preview · **Source version:** 2.1.0.4
 
