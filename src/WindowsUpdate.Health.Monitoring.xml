@@ -3,7 +3,7 @@
   <Manifest>
     <Identity>
       <ID>WindowsUpdate.Health.Monitoring</ID>
-      <Version>2.1.0.3</Version>
+      <Version>2.1.0.4</Version>
     </Identity>
     <Name>WindowsUpdate.Health.Monitoring</Name>
     <References>
@@ -1944,11 +1944,11 @@ try {
       <DisplayStrings>
         <DisplayString ElementID="WindowsUpdate.Health.Monitoring">
           <Name>Windows Update Health Monitoring</Name>
-          <Description>Three SCOM monitors and read-only diagnostics: publication age, reboot age, last Automatic Updates scan age. Separate from the legacy v1 pack.</Description>
+          <Description>Four SCOM monitors and read-only diagnostics: publication age, pending reboot age, last successful Automatic Updates scan age and last successful installation age. All four monitors are enabled by default.</Description>
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor">
           <Name>Windows Updates - Published age</Name>
-          <Description>Pending update publication age with independent class thresholds and exclusions. Disabled by default.</Description>
+          <Description>Pending update publication age with independent class thresholds and exclusions. Enabled by default.</Description>
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.UpdateAge.Monitor.AlertMessage">
           <Name>Windows Updates - Published age</Name>
@@ -1965,7 +1965,7 @@ try {
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor">
           <Name>Windows Update / servicing - Pending reboot age</Name>
-          <Description>Update and servicing pending-reboot detection and tracked first SCOM observation. Disabled by default.</Description>
+          <Description>Update and servicing pending-reboot detection and tracked first SCOM observation. Enabled by default.</Description>
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.RebootAge.Monitor.AlertMessage">
           <Name>Windows Update / servicing - Pending reboot age</Name>
@@ -1986,7 +1986,7 @@ Reboot status: {4}</Description>
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor">
           <Name>Windows Update - Last Automatic Updates scan age</Name>
-          <Description>Passive age monitor for last successful Automatic Updates scan; date may not reflect manual scans. Disabled by default.</Description>
+          <Description>Passive age monitor for last successful Automatic Updates scan; date may not reflect manual scans. Enabled by default.</Description>
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.ScanAge.Monitor.AlertMessage">
           <Name>Windows Update - Last Automatic Updates scan age</Name>
@@ -2017,7 +2017,7 @@ Last successful automatic scan: {2}</Description>
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor">
           <Name>Windows Update - Last successful installation age</Name>
-          <Description>Age of most recent qualifying successful update installation recorded in WUA history.</Description>
+          <Description>Age of most recent qualifying successful update installation recorded in WUA history. Enabled by default.</Description>
         </DisplayString>
         <DisplayString ElementID="Custom.WindowsUpdate.Health.Monitoring.InstallationAge.Monitor.AlertMessage">
           <Name>Windows Update - Last successful installation age</Name>
