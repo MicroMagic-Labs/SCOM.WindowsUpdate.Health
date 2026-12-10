@@ -90,3 +90,9 @@ Distribution and licensing pending review.
 ---
 
 **MicroMagic** · Independently developed community software; not an official Microsoft product.
+
+<!-- micromagic-illustrated-guide -->
+## Illustrated administration guide
+
+- [PDF guide](docs/MicroMagic_Windows_Update_Health_2.1.0.4.pdf)
+- [Editable Word guide](docs/MicroMagic_Windows_Update_Health_2.1.0.4.docx)
