@@ -1,6 +1,6 @@
 # Windows Update Health Monitoring — administration guide
 
-**MicroMagic | Source version 2.1.0.3 | Pre-release**
+**MicroMagic | Source version 2.1.0.4 | Pre-release**
 
 ## Why this management pack exists
 
@@ -93,6 +93,8 @@ Custom parameter declarations and literal workflow defaults. Target-derived valu
 ## Upgrades and removal
 
 Before upgrading, back up your overrides, check the dependencies and validate both a clean import and an in-place upgrade. Compatible releases will retain the MP and workflow IDs and sealing key. Bear in mind that removing an MP can remove discovered objects and interrupt monitoring history. If you're moving from an unsealed version to a sealed one, plan that as a separate migration rather than a routine upgrade.
+
+For the 2.1.0.3 to 2.1.0.4 sealed upgrade test, export the existing unsealed override MPs and record effective configuration for representative server OS instances before importing. Do not remove the installed core or override MPs. After import, verify the installed version and token, compare override definitions and effective values, and confirm normal monitoring cycles and expected alerts. A successful import alone does not establish override retention. Allow maintenance mode to end and configuration to reach agents before judging alert behaviour.
 
 See the [release checklist](RELEASE-CHECKLIST.md) for outstanding validation. No sealed binary or verified compatibility matrix has been published.
 
