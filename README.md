@@ -8,6 +8,8 @@ Free Windows Update monitoring for Microsoft System Center Operations Manager (S
 
 **[⬇ Download the sealed management pack and PDF guide (ZIP)](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases/download/v2.1.0.4-preview/WindowsUpdate.Health.Monitoring-2.1.0.4-community-preview.zip)**
 
+[Download the sealed management pack only (.mp)](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/main/WindowsUpdate.Health.Monitoring.mp)
+
 **Status:** community preview · **Release version:** 2.1.0.4
 
 ## Why this management pack exists
