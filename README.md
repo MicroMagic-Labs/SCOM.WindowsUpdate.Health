@@ -23,6 +23,28 @@ This pack brings those different questions together in SCOM, so you can focus on
 
 An online update search can fall back to locally cached metadata. By default, an online search failure alone won't raise an alert if the offline fallback is usable. That helps avoid unnecessary noise, but cached data may be out of date and does not prove the update service is reachable.
 
+## Screenshots and monitoring examples
+
+These genuine SCOM alert examples show the information available to administrators. Server names have been redacted. Alert severity depends on the effective monitoring thresholds; the examples may use overrides rather than the supplied defaults.
+
+### Outstanding Windows Update age
+
+See the number of threshold breaches and the overdue update's classification, KB number, published age and title.
+
+![SCOM Windows Update published-age alert showing an overdue security update](assets/screenshots/outstanding-update-age.png)
+
+### Last successful automatic update scan
+
+Identify when the last successful automatic update scan took place and how long ago it ran.
+
+![SCOM alert showing the age and timestamp of the last successful automatic update scan](assets/screenshots/last-automatic-update-scan.png)
+
+### Last successful update installation
+
+Identify stale update installation activity, including the last qualifying successful installation, update details and installation client.
+
+![SCOM alert showing the last successful Windows Update installation and update details](assets/screenshots/last-successful-installation.png)
+
 ## Default monitoring configuration
 
 | Workflow type | Total | Enabled in source |
