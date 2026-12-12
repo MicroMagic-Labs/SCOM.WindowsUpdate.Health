@@ -6,6 +6,8 @@
 
 Free, open-source Windows Update monitoring for Microsoft System Center Operations Manager (SCOM). Monitor outstanding update age, pending reboots, last successful update scans and installation freshness on Windows Server, with configurable thresholds and diagnostic tasks.
 
+**[⬇ Download the sealed management pack and PDF guide (ZIP)](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases/download/v2.1.0.4-preview/WindowsUpdate.Health.Monitoring-2.1.0.4-community-preview.zip)**
+
 **Status:** community preview · **Source version:** 2.1.0.4
 
 ## Why this management pack exists
