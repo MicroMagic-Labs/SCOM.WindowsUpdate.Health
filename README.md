@@ -4,11 +4,11 @@
 
 > **Smarter monitoring. Less noise. More control.**
 
-Free, open-source Windows Update monitoring for Microsoft System Center Operations Manager (SCOM). Monitor outstanding update age, pending reboots, last successful update scans and installation freshness on Windows Server, with configurable thresholds and diagnostic tasks.
+Free Windows Update monitoring for Microsoft System Center Operations Manager (SCOM). Monitor outstanding update age, pending reboots, last successful update scans and installation freshness on Windows Server, with configurable thresholds and diagnostic tasks.
 
 **[⬇ Download the sealed management pack and PDF guide (ZIP)](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases/download/v2.1.0.4-preview/WindowsUpdate.Health.Monitoring-2.1.0.4-community-preview.zip)**
 
-**Status:** community preview · **Source version:** 2.1.0.4
+**Status:** community preview · **Release version:** 2.1.0.4
 
 ## Why this management pack exists
 
@@ -49,7 +49,7 @@ Identify stale update installation activity, including the last qualifying succe
 
 ## Default monitoring configuration
 
-| Workflow type | Total | Enabled in source |
+| Workflow type | Total | Enabled by default |
 | --- | --- | --- |
 | Rules | 0 | 0 |
 | Unit monitors | 4 | 4 |
@@ -71,13 +71,12 @@ These are starting points, not a patching policy. You can adjust thresholds, inc
 
 If an alert does appear, give the built-in diagnostic tasks a try; they're there to help you get to the bottom of it. One thing to remember: a successful offline scan doesn't necessarily mean your online scan is healthy.
 
-See the [administration guide (PDF)](docs/MicroMagic_Windows_Update_Health_2.1.0.4.pdf) for setup instructions and monitoring details.
+See the [administration guide (PDF)](MicroMagic_Windows_Update_Health_2.1.0.4.pdf) for setup instructions and monitoring details.
 
-## Source and releases
+## Downloads and releases
 
 Version 2.1.0.4 corrects descriptions only; all four monitors were already enabled. Monitoring logic, defaults and override parameters are unchanged. An in-place upgrade from the sealed 2.1.0.3 candidate was tested in a development management group and existing overrides were retained. Leave those override MPs installed during a compatible upgrade.
 
-- [Management pack XML](src/WindowsUpdate.Health.Monitoring.xml) — development source, not a sealed release.
 - [Releases](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases) — sealed community preview downloads and SHA-256 checksums.
 
 Obtain the prerequisites listed in the administration guide from their original publishers. The preview ZIP contains the sealed MicroMagic pack, its guide, release notes, MIT licence and checksums. Test the preview in a development management group before rolling it out.
