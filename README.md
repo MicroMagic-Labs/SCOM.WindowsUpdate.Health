@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/micromagic-logo.webp" width="192" alt="MicroMagic logo"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/micromagic-logo.webp" width="192" alt="MicroMagic logo"></p>
 
 # MicroMagic | SCOM Windows Update Health Management Pack
 
@@ -33,19 +33,19 @@ These genuine SCOM alert examples show the information available to administrato
 
 See the number of threshold breaches and the overdue update's classification, KB number, published age and title.
 
-![SCOM Windows Update published-age alert showing an overdue security update](assets/screenshots/outstanding-update-age.png)
+![SCOM Windows Update published-age alert showing an overdue security update](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/outstanding-update-age.png)
 
 ### Last successful automatic update scan
 
 Identify when the last successful automatic update scan took place and how long ago it ran.
 
-![SCOM alert showing the age and timestamp of the last successful automatic update scan](assets/screenshots/last-automatic-update-scan.png)
+![SCOM alert showing the age and timestamp of the last successful automatic update scan](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/last-automatic-update-scan.png)
 
 ### Last successful update installation
 
 Identify stale update installation activity, including the last qualifying successful installation, update details and installation client.
 
-![SCOM alert showing the last successful Windows Update installation and update details](assets/screenshots/last-successful-installation.png)
+![SCOM alert showing the last successful Windows Update installation and update details](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/last-successful-installation.png)
 
 ## Default monitoring configuration
 
@@ -71,11 +71,11 @@ These are starting points, not a patching policy. You can adjust thresholds, inc
 
 If an alert does appear, give the built-in diagnostic tasks a try; they're there to help you get to the bottom of it. One thing to remember: a successful offline scan doesn't necessarily mean your online scan is healthy.
 
-The [administration guide](docs/Administration-Guide.md) has the full list of dependencies, workflows, defaults, overrides, tasks and views, along with the finer technical details.
+See the [administration guide (PDF)](docs/MicroMagic_Windows_Update_Health_2.1.0.4.pdf) for setup instructions and monitoring details.
 
 ## Source and releases
 
-Version 2.1.0.4 corrects descriptions only; all four monitors were already enabled. Monitoring logic, defaults and override parameters are unchanged. An in-place upgrade from the sealed 2.1.0.3 candidate was tested in a development management group and existing overrides were retained. Leave those override MPs installed during a compatible upgrade. See [changelog](CHANGELOG.md).
+Version 2.1.0.4 corrects descriptions only; all four monitors were already enabled. Monitoring logic, defaults and override parameters are unchanged. An in-place upgrade from the sealed 2.1.0.3 candidate was tested in a development management group and existing overrides were retained. Leave those override MPs installed during a compatible upgrade.
 
 - [Management pack XML](src/WindowsUpdate.Health.Monitoring.xml) — development source, not a sealed release.
 - [Releases](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases) — sealed community preview downloads and SHA-256 checksums.
@@ -104,14 +104,35 @@ Found a bug, spotted something that could be better, or have an idea for a usefu
 
 ## Licence
 
-The [MIT licence](LICENSE) covers MicroMagic-authored software and accompanying documentation. Obtain Microsoft management packs and other prerequisites separately under the terms of their original publishers.
+The MIT licence covers MicroMagic-authored software and accompanying documentation. Obtain Microsoft management packs and other prerequisites separately under the terms of their original publishers.
+
+<details>
+<summary>MIT licence terms</summary>
+
+MIT License
+
+Copyright (c) 2026 MicroMagic
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+</details>
 
 ---
 
 **MicroMagic** · Independently developed community software; not an official Microsoft product.
-
-<!-- micromagic-illustrated-guide -->
-## Illustrated administration guide
-
-- [PDF guide](docs/MicroMagic_Windows_Update_Health_2.1.0.4.pdf)
-- [Editable Word guide](docs/MicroMagic_Windows_Update_Health_2.1.0.4.docx)
