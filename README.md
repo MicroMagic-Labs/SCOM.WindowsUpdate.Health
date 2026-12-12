@@ -29,19 +29,17 @@ An online update search can fall back to locally cached metadata. By default, an
 
 ## Screenshots and monitoring examples
 
-These screenshots predate 2.1.0.6 and show the previous titles. The current titles match the monitor names.
-
 These genuine SCOM alert examples show the information available to administrators. Server names have been redacted. Alert severity depends on the effective monitoring thresholds; the examples may use overrides rather than the supplied defaults.
 
 ### Outstanding Windows Update age
 
 See the number of threshold breaches and the overdue update's classification, KB number, published age and title.
 
-![SCOM Windows Update published-age alert showing an overdue security update](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/outstanding-update-age.png)
+![SCOM Windows Update published-age alert showing an overdue security update](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/519253844bb0ce71d1c4a76f4d19145fc4b5a3b3/assets/screenshots/outstanding-update-age.png)
 
 ### Last successful automatic update scan
 
-Identify when the last successful automatic update scan took place and how long ago it ran.
+**Windows Update Health - Last Automatic Updates scan age** shows when the last successful scan ran and how many days have passed.
 
 ![SCOM alert showing the age and timestamp of the last successful automatic update scan](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/last-automatic-update-scan.png)
 
@@ -49,7 +47,7 @@ Identify when the last successful automatic update scan took place and how long 
 
 Identify stale update installation activity, including the last qualifying successful installation, update details and installation client.
 
-![SCOM alert showing the last successful Windows Update installation and update details](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/last-successful-installation.png)
+![SCOM alert showing the last successful Windows Update installation and update details](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/519253844bb0ce71d1c4a76f4d19145fc4b5a3b3/assets/screenshots/last-successful-installation.png)
 
 ## Changelog
 
