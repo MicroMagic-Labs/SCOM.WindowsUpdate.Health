@@ -6,11 +6,11 @@
 
 Free Windows Update monitoring for Microsoft System Center Operations Manager (SCOM). Monitor outstanding update age, pending reboots, last successful update scans and installation freshness on Windows Server, with configurable thresholds and diagnostic tasks.
 
-**[⬇ Download the sealed management pack and PDF guide (ZIP)](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases/download/v2.1.0.4-preview/WindowsUpdate.Health.Monitoring-2.1.0.4-community-preview.zip)**
+**[⬇ Download the sealed management pack and PDF guide (ZIP)](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases/download/v2.1.0.6-preview/WindowsUpdate.Health.Monitoring-2.1.0.6-community-preview.zip)**
 
 [Download the sealed management pack only (.mp)](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/main/WindowsUpdate.Health.Monitoring.mp)
 
-**Status:** community preview · **Release version:** 2.1.0.4
+**Status:** community preview · **Release version:** 2.1.0.6
 
 ## Why this management pack exists
 
@@ -28,6 +28,8 @@ This pack brings those different questions together in SCOM, so you can focus on
 An online update search can fall back to locally cached metadata. By default, an online search failure alone won't raise an alert if the offline fallback is usable. That helps avoid unnecessary noise, but cached data may be out of date and does not prove the update service is reachable.
 
 ## Screenshots and monitoring examples
+
+These screenshots predate 2.1.0.6 and show the previous titles. The current titles match the monitor names.
 
 These genuine SCOM alert examples show the information available to administrators. Server names have been redacted. Alert severity depends on the effective monitoring thresholds; the examples may use overrides rather than the supplied defaults.
 
@@ -48,6 +50,14 @@ Identify when the last successful automatic update scan took place and how long 
 Identify stale update installation activity, including the last qualifying successful installation, update details and installation client.
 
 ![SCOM alert showing the last successful Windows Update installation and update details](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/last-successful-installation.png)
+
+## Changelog
+
+| Version | Change type | Changes |
+| --- | --- | --- |
+| 2.1.0.6 | Display text | Matched alert titles to the four monitor names and shortened the pack description. Includes the 2.1.0.5 changes. |
+| 2.1.0.5 | Internal test | Added the Windows Update Health prefix to all four monitor names. |
+| 2.1.0.4 | Documentation | Corrected the pack and monitor descriptions to reflect all four enabled monitors. |
 
 ## Default monitoring configuration
 
@@ -73,11 +83,11 @@ These are starting points, not a patching policy. You can adjust thresholds, inc
 
 If an alert does appear, give the built-in diagnostic tasks a try; they're there to help you get to the bottom of it. One thing to remember: a successful offline scan doesn't necessarily mean your online scan is healthy.
 
-See the [administration guide (PDF)](MicroMagic_Windows_Update_Health_2.1.0.4.pdf) for setup instructions and monitoring details.
+See the [administration guide (PDF)](MicroMagic_Windows_Update_Health_2.1.0.6.pdf) for setup instructions and monitoring details.
 
 ## Downloads and releases
 
-Version 2.1.0.4 corrects descriptions only; all four monitors were already enabled. Monitoring logic, defaults and override parameters are unchanged. An in-place upgrade from the sealed 2.1.0.3 candidate was tested in a development management group and existing overrides were retained. Leave those override MPs installed during a compatible upgrade.
+All four monitor names and alert titles now start with Windows Update Health. The pack description is shorter. Monitoring logic, defaults and override parameters are unchanged. Keep existing override packs installed during a compatible upgrade. If you filter alerts by title, update those filters to use the new names.
 
 - [Releases](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases) — sealed community preview downloads and SHA-256 checksums.
 
