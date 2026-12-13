@@ -6,11 +6,11 @@
 
 Free Windows Update monitoring for Microsoft System Center Operations Manager (SCOM). Monitor outstanding update age, pending reboots, last successful update scans and installation freshness on Windows Server, with configurable thresholds and diagnostic tasks.
 
-**[⬇ Download the sealed management pack and PDF guide (ZIP)](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases/download/v2.1.0.6-preview/WindowsUpdate.Health.Monitoring-2.1.0.6-community-preview.zip)**
+**[⬇ Download the sealed management pack and PDF guide (ZIP)](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases/download/v2.1.0.6/WindowsUpdate.Health.Monitoring-2.1.0.6.zip)**
 
 [Download the sealed management pack only (.mp)](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/main/WindowsUpdate.Health.Monitoring.mp)
 
-**Status:** community preview · **Release version:** 2.1.0.6
+**Release version:** 2.1.0.6
 
 ## Why this management pack exists
 
@@ -57,11 +57,12 @@ Select a Windows Server Operating System object in SCOM. Under **Windows Operati
 
 ## Changelog
 
-| Version | Change type | Changes |
-| --- | --- | --- |
-| 2.1.0.6 | Display text | Matched alert titles to the four monitor names and shortened the pack description. Includes the 2.1.0.5 changes. |
-| 2.1.0.5 | Internal test | Added the Windows Update Health prefix to all four monitor names. |
-| 2.1.0.4 | Documentation | Corrected the pack and monitor descriptions to reflect all four enabled monitors. |
+| Version | Date | Change type | What changed |
+| --- | --- | --- | --- |
+| 2.1.0.6 | 12 Dec 2026 | Alert titles | Matched alert titles to the four monitor names and shortened the pack description. Monitoring logic and thresholds stayed the same. |
+| 2.1.0.5 | 12 Dec 2026 | Internal test | Added the Windows Update Health prefix to all four monitor names. |
+| 2.1.0.4 | 10 Dec 2026 | First public release | Corrected the descriptions to show that all four monitors were already enabled. Verified that existing overrides survived the upgrade from 2.1.0.3. |
+| 2.1.0.3 | 9 Dec 2026 | Initial source | Monitored update publication age, pending reboots, automatic scans and successful installations. |
 
 ## Default monitoring configuration
 
@@ -93,9 +94,9 @@ See the [administration guide (PDF)](MicroMagic_Windows_Update_Health_2.1.0.6.pd
 
 All four monitor names and alert titles now start with Windows Update Health. The pack description is shorter. Monitoring logic, defaults and override parameters are unchanged. Keep existing override packs installed during a compatible upgrade. If you filter alerts by title, update those filters to use the new names.
 
-- [Releases](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases) — sealed community preview downloads and SHA-256 checksums.
+- [Releases](https://github.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/releases) — sealed management packs and SHA-256 checksums.
 
-Obtain the prerequisites listed in the administration guide from their original publishers. The preview ZIP contains the sealed MicroMagic pack, its guide, release notes, MIT licence and checksums. Test the preview in a development management group before rolling it out.
+Obtain the prerequisites listed in the administration guide from their original publishers. The release ZIP contains the sealed MicroMagic pack, its guide, release notes, MIT licence and checksums. Test the pack in a development management group before rolling it out.
 
 ## Limitations
 
