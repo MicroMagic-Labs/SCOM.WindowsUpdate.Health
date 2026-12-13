@@ -41,13 +41,19 @@ See the number of threshold breaches and the overdue update's classification, KB
 
 **Windows Update Health - Last Automatic Updates scan age** shows when the last successful scan ran and how many days have passed.
 
-![SCOM alert showing the age and timestamp of the last successful automatic update scan](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/82015436bcea370c70ec92a900e7ecaa665d4716/assets/screenshots/last-automatic-update-scan.png)
+![SCOM alert showing the age and timestamp of the last successful automatic update scan](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/0f51405fbcad67d718f0bceb3188527d3818e72c/assets/screenshots/last-automatic-update-scan.png)
 
 ### Last successful update installation
 
 Identify stale update installation activity, including the last qualifying successful installation, update details and installation client.
 
 ![SCOM alert showing the last successful Windows Update installation and update details](https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/519253844bb0ce71d1c4a76f4d19145fc4b5a3b3/assets/screenshots/last-successful-installation.png)
+
+### Diagnostic tasks
+
+Select a Windows Server Operating System object in SCOM. Under **Windows Operating System Tasks**, the four read-only **Diagnostics** tasks let you check reboot and scan status, list the last 10 successful updates, and see which updates are outstanding.
+
+<img src="https://raw.githubusercontent.com/MicroMagic-Labs/SCOM.WindowsUpdate.Health/0f51405fbcad67d718f0bceb3188527d3818e72c/assets/screenshots/diagnostic-tasks.png" width="404" alt="Windows Operating System Tasks pane showing the four Windows Update diagnostic tasks">
 
 ## Changelog
 
